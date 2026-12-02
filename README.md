@@ -6,6 +6,7 @@ Open https://coolcode.ca/anycastcompass/
 
 <!-- coolcode:guide -->
 Filter a root server and probe ASN. Instance names are returned TXT answers, not destinations inferred from IP geography. Province is estimated from obfuscated probe coordinates; volunteer probes are not representative of all ISP customers.
+The paired K-root view matches one-hour UTC windows on different dates by public probe and measurement. It reports unique instance answers, changes, ambiguity and missing evidence.
 <!-- /coolcode:guide -->
 
 ## Sources and interpretation

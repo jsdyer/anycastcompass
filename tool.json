@@ -1,7 +1,7 @@
 {
   "id": "anycastcompass",
   "title": "Anycast Compass",
-  "description": "Which root-server instances do Canadian probes reach? Follow returned instance names and changes in a dated volunteer-probe sample.",
+  "description": "Explore Canadian RIPE Atlas observations and compare which K-root instance answered the same probe in two archived windows.",
   "category": "liminal-tools",
   "tags": [
     "anycastcompass",
@@ -16,7 +16,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Daily one-hour samples from 50 Canadian RIPE Atlas probes across 13 IPv4 root servers.",
+    "detail": "Daily Canadian RIPE Atlas samples cover 13 IPv4 root servers. Matched K-root comparisons use the same probe, measurement and UTC hour on different dates.",
     "cadence": "Daily"
   }
 }
