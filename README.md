@@ -6,7 +6,7 @@ Open https://coolcode.ca/anycastcompass/
 
 <!-- coolcode:guide -->
 Filter a root server and probe ASN. Instance names are returned TXT answers, not destinations inferred from IP geography. Province is estimated from obfuscated probe coordinates; volunteer probes are not representative of all ISP customers.
-The paired K-root view matches one-hour UTC windows on different dates by public probe and measurement. It reports unique instance answers, changes, ambiguity and missing evidence.
+Start with the K-root city counts and follow the archived Palermo and Miami to Maracaibo example. The paired view matches one-hour UTC windows by public probe and measurement. It distinguishes server names from recognized city codes and preserves unmapped names and missing answers.
 <!-- /coolcode:guide -->
 
 ## Sources and interpretation
@@ -16,6 +16,8 @@ This tool retrieves existing RIPE Atlas built-in IPv4 hostname.bind DNS measurem
 Up to 50 public connected Canadian probes are selected reproducibly: first geographical coverage by estimated province, then ASN diversity. One completed UTC hour is captured per daily run. Missing TXT answers stay explicit.
 
 The instance is the returned hostname.bind TXT string. It can identify a serving node but does not necessarily identify a city or physical facility. Changes are measured only within the same probe/root/address-family series.
+
+For K-root only, the site groups matching server names by a reviewed city code from the [RIPE NCC hosted node directory](https://hosted-dns.ripe.net/nodes/) and [core node list](https://www.ripe.net/analyse/dns/k-root/k-root-peering-policy/). One probe contributes once to each recognized city code it reported in the window. A city change requires a single recognized code on both sides. Future identifiers absent from this lookup are labelled unmapped. The comparison preserves the original names and does not reconstruct packet paths or observations between captures.
 
 Province is estimated from RIPE’s obfuscated coordinates and Natural Earth boundaries. Volunteer probes, ASN diversity sampling and one-hour windows are not a representative sample of Canadian users or all traffic.
 

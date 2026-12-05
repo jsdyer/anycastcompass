@@ -19,6 +19,18 @@ with socketserver.TCPServer(('127.0.0.1',0),Handler) as server:
   page.locator('body').press('Control+Home');(ROOT/'browser-checks').mkdir(exist_ok=True);page.screenshot(path=str(ROOT/'browser-checks/desktop.png'),full_page=True)
   page.set_viewport_size({'width':390,'height':844});page.screenshot(path=str(ROOT/'browser-checks/mobile.png'),full_page=True)
   assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'), 'Mobile viewport overflow'
+  case = page.get_by_role('link', name='Inspect the matched probe records')
+  assert case.is_visible()
+  case.click()
+  page.wait_for_url('**/compare/?city=Different+city+code#pair-2026112213-2026120413')
+  assert page.locator('#city').input_value() == 'Different city code'
+  rows = page.locator('#pair-2026112213-2026120413 tbody tr:visible')
+  assert rows.count() == 3
+  expected = {'6888': 'Palermo, Italy', '50363': 'Miami, United States', '53016': 'Palermo, Italy'}
+  for row in rows.all():
+   assert expected[row.locator('th').inner_text()] in row.locator('td').nth(0).inner_text()
+   assert 'Maracaibo, Venezuela' in row.locator('td').nth(1).inner_text()
+  assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'), 'Mobile comparison overflow'
   assert not errors,errors
   browser.close()
  server.shutdown()
