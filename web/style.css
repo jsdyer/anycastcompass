@@ -38,3 +38,50 @@
 @media (max-width: 760px) {
   .kroot-cities { grid-template-columns: 1fr; }
 }
+
+/* The compass needle is decorative. Only the dated chart represents observations. */
+:root { --paper:#f6f8fd; --ink:#162744; --muted:#465a76; --accent:#254b94; --tint:#ebf1ff }
+header { min-height:4.6rem; border:0 }
+.hero { margin:0 0 1.7rem; padding:clamp(1.35rem,3.3vw,3.2rem); gap:2rem; border-radius:.8rem;
+  color:#fff; background:linear-gradient(115deg,#10243f,#203971 70%,#284982) }
+.hero .eyebrow, .hero a:hover { color:#ffcf72 }
+.hero h1 { display:flex; align-items:center; gap:.32em; font:730 clamp(2.1rem,4.8vw,4.6rem)/1.03 system-ui; letter-spacing:-.062em }
+.bearing { display:inline-block; flex:none; position:relative; width:1.06em; height:1.06em; border-radius:50%; border:2px solid #abcaf6;
+  background:radial-gradient(circle,#fff 0 5%,transparent 6%),radial-gradient(circle,#142948 60%,transparent 61%),repeating-conic-gradient(#bddcff 0 1.6deg,transparent 2deg 30deg) }
+.bearing::before,.bearing::after { content:""; position:absolute; inset:8% 8%; transform:rotate(32deg); background:#ffbf50; clip-path:polygon(50% 0,65% 47%,35% 47%) }
+.bearing::after { transform:rotate(212deg); background:#9eddf7 }
+.hero .intro { color:#ecf2ff; max-width:58ch; font-size:clamp(1rem,1.5vw,1.18rem) }
+.hero nav { margin-top:1.15rem; gap:.65rem 1.4rem; flex-wrap:wrap }
+.hero nav a { text-decoration:underline; font-weight:650 }
+.receipt { padding:1.2rem; transform:none; border:1px solid #6584ad; border-radius:.5rem; box-shadow:none; background:#112949 }
+.receipt>span { color:#ffcf72 }
+.receipt strong { font:650 1.8rem/1.15 system-ui; margin:.5rem 0 }
+.receipt p { margin:.5rem 0; padding:0; border:0 }
+#k-root { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:clamp(1rem,4vw,3rem); align-items:center; padding:0 clamp(0rem,3vw,2.2rem) 1.6rem }
+#k-root h2, .decode h3 { margin:0 0 .65rem }
+#k-root p { margin:.6rem 0 0 }
+#k-root a,.kroot-cities a { color:var(--accent) }
+.decode { padding:1.25rem; border-left:4px solid #bb6a0b; background:#fff5dc; font-size:.94rem }
+.decode code { display:block; margin:.8rem 0; font-size:clamp(.9rem,1.75vw,1.4rem); overflow-wrap:anywhere }
+.decode mark { color:#182842; background:#ffce6d; font-weight:700 }
+.city-bars button { background:transparent; color:var(--accent); border:0; padding:.22rem 0; text-align:left; font-weight:650; text-decoration:underline; text-underline-offset:.2em }
+.city-bars button:hover:enabled { color:var(--ink); background:var(--tint) }
+.city-bars button small { display:inline-block; font-weight:400; text-decoration:none }
+.actions { display:flex; gap:.65rem; flex-wrap:wrap }
+#clear { background:white; color:var(--ink) }
+#clear:hover:enabled { background:var(--tint) }
+.pager button:hover:enabled { color:white }
+#results, #k-root, #explorer { scroll-margin-top:1rem }
+@media(max-width:850px) {
+  .hero,#k-root { grid-template-columns:minmax(0,1fr); gap:1.2rem }
+  #k-root { padding-inline:0 }
+  .receipt { display:flex; flex-wrap:wrap; align-items:baseline; gap:.2rem 1rem; padding:.8rem 1rem }
+  .receipt strong { margin:0; font-size:1.1rem }
+  .receipt p { margin:0 }
+  .hero h1 { font-size:clamp(1.55rem,7vw,3rem) }
+  header nav { flex-wrap:wrap; justify-content:end; gap:.15rem .8rem }
+  .controls { padding:.8rem }
+  .facets { grid-template-columns:1fr }
+  .bar { grid-template-columns:minmax(0,1fr) minmax(2rem,.5fr) auto }
+  .metric strong,.detail h3 { overflow-wrap:anywhere }
+}

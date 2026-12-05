@@ -1,12 +1,11 @@
 # Anycast Compass
 
-Which root-server instances do Canadian probes reach? Follow returned instance names and changes in a dated volunteer-probe sample.
+See which DNS root servers answer Canadian probes. Explore K-root city codes, compare replies from two dates and download RIPE Atlas observations.
 
 Open https://coolcode.ca/anycastcompass/
 
 <!-- coolcode:guide -->
-Filter a root server and probe ASN. Instance names are returned TXT answers, not destinations inferred from IP geography. Province is estimated from obfuscated probe coordinates; volunteer probes are not representative of all ISP customers.
-Start with the K-root city counts and follow the archived Palermo and Miami to Maracaibo example. The paired view matches one-hour UTC windows by public probe and measurement. It distinguishes server names from recognized city codes and preserves unmapped names and missing answers.
+K-root is one of 13 DNS root services. Many servers share its address through anycast. Select a city to see individual replies from Canadian RIPE Atlas probes. For example, ca-van in a K-root reply identifies Vancouver in the operator’s directory. Compare dates to see which probes received different city codes. These samples cannot reveal the packet path or predict which server your own resolver would reach.
 <!-- /coolcode:guide -->
 
 ## Sources and interpretation
@@ -17,7 +16,7 @@ Up to 50 public connected Canadian probes are selected reproducibly: first geogr
 
 The instance is the returned hostname.bind TXT string. It can identify a serving node but does not necessarily identify a city or physical facility. Changes are measured only within the same probe/root/address-family series.
 
-For K-root only, the site groups matching server names by a reviewed city code from the [RIPE NCC hosted node directory](https://hosted-dns.ripe.net/nodes/) and [core node list](https://www.ripe.net/analyse/dns/k-root/k-root-peering-policy/). One probe contributes once to each recognized city code it reported in the window. A city change requires a single recognized code on both sides. Future identifiers absent from this lookup are labelled unmapped. The comparison preserves the original names and does not reconstruct packet paths or observations between captures.
+[RIPE NCC operates K-root](https://www.ripe.net/analyse/dns/k-root/). For K-root only, the site groups matching server names by a reviewed city code from the [RIPE NCC hosted node directory](https://hosted-dns.ripe.net/nodes/) and [core node list](https://www.ripe.net/analyse/dns/k-root/k-root-peering-policy/). One probe contributes once to each recognized city code it reported in the window. A city change requires a single recognized code on both sides. Future identifiers absent from this lookup are labelled unmapped. The comparison preserves the original names and does not reconstruct packet paths or observations between captures.
 
 Province is estimated from RIPE’s obfuscated coordinates and Natural Earth boundaries. Volunteer probes, ASN diversity sampling and one-hour windows are not a representative sample of Canadian users or all traffic.
 
@@ -35,6 +34,7 @@ python3 scripts/collect.py
 node --test tests/*.test.mjs
 python3 -m unittest discover -s tests -v
 python3 scripts/build.py
+python3 tests/browser_smoke.py
 ```
 
 ## Privacy

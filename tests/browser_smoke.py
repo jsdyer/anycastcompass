@@ -10,14 +10,28 @@ with socketserver.TCPServer(('127.0.0.1',0),Handler) as server:
  with sync_playwright() as p:
   browser=p.chromium.launch();page=browser.new_page(viewport={'width':1280,'height':900});errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
   page.goto(f'http://127.0.0.1:{server.server_address[1]}/');page.locator('#rows tr').first.wait_for(timeout=60000)
+  assert 'one of 13 root services' in page.locator('#k-root').inner_text()
+  assert page.locator('#k-root a').get_attribute('href') == 'https://www.ripe.net/analyse/dns/k-root/'
   page.locator('#query').fill('zzzz_no_such_record_5938');assert page.locator('#rows tr').count()==0;assert page.locator('#empty').is_visible()
   page.locator('#query').fill('');page.locator('#rows tr button').first.click();assert page.locator('#detail').is_visible()
   with page.expect_download() as download:page.locator('#export').click()
   assert download.value.suggested_filename.endswith('.csv')
   page.locator('#snapshot').select_option(index=1);page.locator('#rows tr').first.wait_for(timeout=60000)
-  page.locator('#detail').evaluate('(el)=>el.hidden=true')
-  page.locator('body').press('Control+Home');(ROOT/'browser-checks').mkdir(exist_ok=True);page.screenshot(path=str(ROOT/'browser-checks/desktop.png'),full_page=True)
-  page.set_viewport_size({'width':390,'height':844});page.screenshot(path=str(ROOT/'browser-checks/mobile.png'),full_page=True)
+  page.set_viewport_size({'width':320,'height':780})
+  assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
+  city = page.locator('.city-bars [data-code]').first
+  code = city.get_attribute('data-code')
+  city.locator('button').press('Enter')
+  assert page.locator('#snapshot').input_value() == 'current'
+  assert page.locator('#filter-root').input_value() == 'K'
+  assert page.locator('#rows tr').count()
+  assert all('.'+code+'.k.ripe.net' in reply.lower() for reply in page.locator('#rows tr button').all_inner_texts())
+  assert page.locator('#detail').is_hidden()
+  page.locator('#clear').click()
+  assert page.locator('#filter-root').input_value() == page.locator('#query').input_value() == ''
+  page.set_viewport_size({'width':1280,'height':900})
+  page.locator('body').press('Control+Home');(ROOT/'browser-checks').mkdir(exist_ok=True);page.screenshot(path=str(ROOT/'browser-checks/desktop.png'),full_page=False)
+  page.set_viewport_size({'width':390,'height':844});page.screenshot(path=str(ROOT/'browser-checks/mobile.png'),full_page=False)
   assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'), 'Mobile viewport overflow'
   case = page.get_by_role('link', name='Inspect the matched probe records')
   assert case.is_visible()

@@ -1,12 +1,38 @@
-<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{{DESCRIPTION}}"><title>DNS Root Server Locations Observed from Canada · CoolCode</title><link rel="stylesheet" href="./style.css"><link rel="alternate" type="application/rss+xml" href="./feed.xml" title="Snapshot diary"><script type="module" src="./app.mjs"></script>{{VISIT_COUNTER}}<link rel="canonical" href="https://coolcode.ca/anycastcompass/">
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{{DESCRIPTION}}"><title>Anycast Compass · K-root and DNS replies from Canada</title>
+<meta property="og:title" content="Anycast Compass · Which DNS root server answered?">
+<meta property="og:description" content="{{DESCRIPTION}}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://coolcode.ca/anycastcompass/"><link rel="stylesheet" href="./style.css"><link rel="alternate" type="application/rss+xml" href="./feed.xml" title="Snapshot diary"><script type="module" src="./app.mjs"></script>{{VISIT_COUNTER}}<link rel="canonical" href="https://coolcode.ca/anycastcompass/">
 </head>
 <body data-tool-id="{{TOOL_ID}}"><a class="skip" href="#explorer">Skip to explorer</a><header><a class="brand" href="https://coolcode.ca/">CoolCode<span>.ca</span></a><nav><a href="#method">Sources &amp; method</a><a href="{{SOURCE_URL}}">Source code</a></nav></header>
-<main><section class="hero"><div><p class="eyebrow" id="eyebrow">PUBLIC DATA / OPEN EVIDENCE</p><h1>{{TITLE}}</h1><p class="intro" id="intro">{{DESCRIPTION}}</p><div class="principles"><span>Source-linked records</span><span>Dated observations</span><span>History retained</span></div></div><aside class="receipt"><span>OBSERVATION DIARY</span><strong id="archive-count">—</strong><p id="archive-date">Preparing the record</p><a href="./data/history.json">Download archive index</a></aside></section>
+<main>
+<section class="hero">
+  <div>
+    <p class="eyebrow" id="eyebrow">DNS ROOTS / CANADIAN MEASUREMENT PROBES</p>
+    <h1><span class="bearing" aria-hidden="true"></span>{{TITLE}}</h1>
+    <p class="intro" id="intro">Two networks can ask the same internet address a question and hear back from different cities. See which servers answered volunteer test devices across Canada.</p>
+    <nav aria-label="Explore Anycast Compass"><a href="#k-root">What is K-root?</a><a href="#explorer">Explore all replies</a><a href="./compare/">Compare dates</a></nav>
+  </div>
+  <aside class="receipt"><span>OBSERVATION DIARY</span><strong id="archive-count">—</strong><p id="archive-date">Preparing the record</p><a href="./data/history.json">Download archive index</a></aside>
+</section>
+<section id="k-root" aria-labelledby="what-k">
+  <div>
+    <h2 id="what-k">What is K-root?</h2>
+    <p>The Domain Name System (DNS) helps turn names like <strong>coolcode.ca</strong> into internet addresses. When your DNS resolver needs directions, a root server can tell it which servers handle <strong>.ca</strong>.</p>
+    <p><a href="https://www.ripe.net/analyse/dns/k-root/">K-root</a> is one of 13 root services, named A through M. RIPE NCC runs <code>k.root-servers.net</code> on many servers around the world. They share an address through <strong>anycast</strong>. Internet routing decides which one answers, even when another is closer on a map.</p>
+  </div>
+  <div class="decode">
+    <h3>How to read a reply</h3>
+    <p>Volunteer devices called RIPE Atlas probes ask K-root to identify itself. Here’s how to read one answer.</p>
+    <code>ns1.<mark>ca-van</mark>.k.ripe.net</code>
+    <p><strong>ca-van</strong> identifies Vancouver in RIPE’s directory. The reply tells us which server answered that probe. Your own DNS resolver may reach a different one. The reply cannot show the path the packet took.</p>
+  </div>
+</section>
 <!-- kroot cities -->
 <div class="status"><p id="status" role="status">Loading saved public data…</p><p id="coverage"></p></div><div class="notice" id="notices"></div><section class="metrics" id="metrics" aria-label="Dataset overview"></section>
-<section id="explorer"><div class="section-head"><div><p class="eyebrow">EXPLORE THE EVIDENCE</p><h2 id="explorer-title">Follow the record.</h2></div><button id="export" disabled>Download filtered CSV</button></div>
+<section id="explorer"><div class="section-head"><div><p class="eyebrow">EXPLORE THE EVIDENCE</p><h2 id="explorer-title">Explore replies from all 13 DNS roots</h2></div><div class="actions"><button id="clear" disabled>Clear filters</button><button id="export" disabled>Download filtered CSV</button></div></div>
 <div class="controls"><label>Search the saved records<input id="query" type="search" placeholder="Search names, dates or keywords" autocomplete="off"></label><label>Snapshot<select id="snapshot"><option value="current">Latest capture</option></select></label><div id="facets" class="facets"></div><div id="extra-controls" class="facets"></div></div>
-<p id="results" aria-live="polite"></p><div id="analysis" class="analysis"></div><div class="table-wrap"><table><caption id="table-caption">Source records</caption><thead id="head"></thead><tbody id="rows"></tbody></table></div><p id="empty" hidden>No records match these filters. Clear the search or change a filter.</p><div class="pager"><button id="previous">Previous page</button><span id="page"></span><button id="next">Next page</button></div><section id="detail" class="detail" hidden aria-label="Selected source record"></section></section>
+<p>Each row is one measurement. ASN identifies the probe’s network. RTT is the round-trip time in milliseconds. Select a reply for the source record.</p><p id="results" tabindex="-1" aria-live="polite"></p><div id="analysis" class="analysis"></div><div class="table-wrap"><table><caption id="table-caption">Source records</caption><thead id="head"></thead><tbody id="rows"></tbody></table></div><p id="empty" hidden>No records match these filters. Clear the search or change a filter.</p><div class="pager"><button id="previous">Previous page</button><span id="page"></span><button id="next">Next page</button></div><section id="detail" class="detail" hidden aria-label="Selected source record"></section></section>
 <section class="history"><p class="eyebrow">THE RECORD OVER TIME</p><h2>Snapshot diary</h2><p>These are changes between our captures. A first capture establishes a baseline; it does not date the underlying events.</p><ol id="history"></ol><a href="./feed.xml">Subscribe to the change feed</a><div id="changes"></div></section>
 <section id="method" class="method"><div><p class="eyebrow">READ THE METHOD</p><h2 id="method-title">What the evidence can tell you.</h2><div id="explanation"></div></div><aside><h3>Sources &amp; collection</h3><ul id="sources"></ul><p id="cadence"></p><p>Filters and exports run in your browser. No search terms are sent to the source websites. CoolCode records aggregate page opens without filter values.</p><a href="./data/current.json">Download current dataset</a></aside></section><section class="related"><h2>Keep investigating</h2><div id="related"></div></section></main>
-<footer><span>An independent CoolCode project.</span>{{ISSUE_LINK}}<a href="{{SOURCE_URL}}">Repository &amp; setup</a></footer></body></html>
+<footer><span>By Jeffrey Dyer · <a href="https://coolcode.ca/about/#our-commitments">How CoolCode works</a></span>{{ISSUE_LINK}}<a href="{{SOURCE_URL}}">Repository &amp; setup</a></footer></body></html>

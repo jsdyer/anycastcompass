@@ -74,7 +74,7 @@ def city_bars(probes):
     rows = []
     for code, count in sorted(tally.items(), key=lambda item: (-item[1], CITIES[item[0]])):
         width = 100 * count / len(probes)
-        rows.append(f'<li><span>{escape(CITIES[code])} <small>{code}</small></span><strong>{count}</strong>'
+        rows.append(f'<li><span data-code="{code}">{escape(CITIES[code])} <small>{code}</small></span><strong>{count}</strong>'
                     f'<span class="city-track" aria-hidden="true"><i style="width:{width:.2f}%"></i></span></li>')
     return '<ul class="city-bars">' + ''.join(rows) + '</ul>'
 
@@ -175,12 +175,12 @@ def render_feature(current, case):
             movements = ' '.join(f'<li>{count} {"probe" if count == 1 else "probes"} · '
                                  f'{escape(CITIES[before])} → {escape(CITIES[after])}</li>'
                                  for (before, after), count in shifts.most_common())
-            note = f'''<div class="city-example"><h3>A change in the archive</h3>
+            note = f'''<div class="city-example"><h3>Same probes, different replies</h3>
             <p>{a.date()} and {b.date()} · both sampled from {b.hour:02d}:00–{(b.hour+1)%24:02d}:00 UTC.</p>
-            <ul>{movements}</ul><p><a href="./compare/?city=Different+city+code#pair-{key}">Inspect the matched probe records →</a></p></div>'''
-    return f'''<section class="kroot-cities" aria-labelledby="kroot-city-title"><div>
-    <h2 id="kroot-city-title">Which cities answered for K-root?</h2>
-    <p>{escape(window)}{known} of {len(probes)} probes with observations reported at least one recognized city code. A probe can appear in more than one city.</p>
-    {city_bars(probes)}</div><div>{note}<p>K-root server names can share a city code. The codes describe replying endpoints. The packet path and the interval between samples are unobserved.</p>
+            <ul>{movements}</ul><p>Each arrow compares two replies from the same probe. It does not trace the path between cities.</p><p><a href="./compare/?city=Different+city+code#pair-{key}">Inspect the matched probe records →</a></p></div>'''
+    return f'''<section class="kroot-cities" id="cities" aria-labelledby="kroot-city-title"><div>
+    <h2 id="kroot-city-title">Where did K-root replies come from?</h2>
+    <p>{escape(window)}{known} of {len(probes)} probes with observations reported at least one recognized city code. A probe can appear in more than one city.</p><p id="city-help" hidden>Select a city to see its replies in the latest capture.</p>
+    {city_bars(probes)}</div><div>{note}
     <p><a href="https://hosted-dns.ripe.net/nodes/">RIPE NCC hosted nodes</a> · <a href="https://www.ripe.net/analyse/dns/k-root/k-root-peering-policy/">RIPE NCC core node codes</a></p>
     <p><a href="./compare/">Compare K-root observation windows →</a></p></div></section>'''

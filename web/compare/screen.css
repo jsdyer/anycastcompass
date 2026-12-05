@@ -4,3 +4,11 @@
 .city-names, .city-result { color: #31574d; font-weight: 600; }
 .controls { margin-top: 1rem; }
 .scroll td { overflow-wrap: anywhere; }
+
+body { background:#f6f8fd; color:#162744 }
+header { background:#142e57; color:white; border-bottom:4px solid #ffbf50 }
+header a { color:#ffdc92 }
+header a:focus-visible { outline-color:#ffdc92 }
+header h1 { font-family:system-ui,sans-serif; letter-spacing:-.045em }
+main a { color:#254b94 }
+th { background:#ebf1ff }

@@ -1,9 +1,8 @@
 export default {
   "title": "Anycast Compass",
-  "intro": "Which root-server instances do Canadian probes reach? Follow returned instance names and changes in a dated volunteer-probe sample.",
   "eyebrow": "DNS ROOTS / CANADIAN MEASUREMENT PROBES",
-  "accent": "#316a73",
-  "tint": "#e0eff0",
+  "accent": "#254b94",
+  "tint": "#ebf1ff",
   "method": [
     "This tool retrieves existing RIPE Atlas built-in IPv4 hostname.bind DNS measurements for all 13 root letters. It creates no new measurements and does not require credits or a private API key.",
     "Up to 50 public connected Canadian probes are selected reproducibly: first geographical coverage by estimated province, then ASN diversity. One completed UTC hour is captured per daily run. Missing TXT answers stay explicit.",
@@ -11,7 +10,7 @@ export default {
     "Province is estimated from RIPE’s obfuscated coordinates and Natural Earth boundaries. Volunteer probes, ASN diversity sampling and one-hour windows are not a representative sample of Canadian users or all traffic."
   ],
   "id": "anycastcompass",
-  "explorer-title": "Follow the record.",
+  "explorer-title": "Explore replies from all 13 DNS roots",
   "cadence": "Daily automated collection. Source dates and capture dates are shown separately.",
   "facets": [
     {

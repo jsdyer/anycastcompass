@@ -1,13 +1,16 @@
 {
   "id": "anycastcompass",
   "title": "Anycast Compass",
-  "description": "Explore Canadian RIPE Atlas observations and compare which K-root instance answered the same probe in two archived windows.",
+  "description": "See which DNS root servers answer Canadian probes. Explore K-root city codes, compare replies from two dates and download RIPE Atlas observations.",
   "category": "liminal-tools",
   "tags": [
-    "anycastcompass",
-    "liminal-tools",
-    "public data",
-    "history"
+    "DNS",
+    "K-root",
+    "RIPE Atlas",
+    "anycast",
+    "root servers",
+    "Canadian networks",
+    "latency"
   ],
   "icon": "history",
   "url": "/anycastcompass/",
