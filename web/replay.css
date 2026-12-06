@@ -100,3 +100,20 @@
  .fine-tune .dial-controls {flex-direction:column;align-items:stretch}
  #play .fine-tune .dial-controls label {flex:auto}
 }
+.dial-explain,.dial-key {margin:.6rem var(--pad);max-width:90ch;line-height:1.47}
+.dial-key {font-size:.9rem;color:var(--dim)}
+.dial-key b:first-child {color:var(--amber)}
+.dial-key b:nth-child(2) {color:var(--mint)}
+#example {display:flex;gap:.65rem 1.4rem;align-items:center;flex-wrap:wrap;padding:.85rem var(--pad);background:var(--panel)}
+#example-story {flex:1 1 19rem;margin:0;max-width:60ch}
+#example-pair {display:flex;flex-wrap:wrap;gap:.5rem}
+#play #example-pair button {flex:1;min-height:44px;min-width:7rem}
+#example-pair button span {display:block;font-size:.88em;font-weight:500}
+@media(min-width:761px){#example-pair {flex:1 1 22rem;max-width:32rem}}
+#play #example-pair [aria-pressed=true] {color:var(--mint);border-color:var(--mint);background:#0b383c}
+@media(max-width:760px){
+ #play .dial-ip {display:none}
+ .dial-explain,#example-story,.dial-key {font-size:.91rem}
+ #example-pair {width:100%}
+ #play #example-pair button {font-size:.89rem;padding:.4rem}
+}

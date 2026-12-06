@@ -55,6 +55,19 @@ with socketserver.TCPServer(('127.0.0.1',0),Handler) as server:
   assert not any('current.json' in u for u in loads)
   assert not replay.locator('#explorer').is_visible()
   assert replay.evaluate('document.documentElement.scrollWidth <= innerWidth')
+  assert 'anycast' in replay.locator('.dial-explain').inner_text()
+  assert 'actual path is unknown' in replay.locator('.dial-key').inner_text()
+  pair=replay.locator('#example-pair button')
+  if pair.count():
+   assert pair.count()==2
+   answers=[]
+   for button in pair.all():
+    button.click()
+    assert button.get_attribute('aria-pressed')=='true'
+    answers.append([replay.locator('#'+key).inner_text() for key in ('from-region','from-network','to-city')])
+   assert answers[0][0]==answers[1][0]
+   assert answers[0][1]!=answers[1][1] and answers[0][2]!=answers[1][2]
+   assert pair.first.get_attribute('aria-pressed')=='false'
   pins=replay.locator('.pin')
   for pin in pins.all():
    pin.click()

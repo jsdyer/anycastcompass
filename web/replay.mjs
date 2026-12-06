@@ -1,4 +1,4 @@
-import {choices,next,nextCity} from './replay-model.mjs';
+import {choices,next,nextCity,comparison} from './replay-model.mjs';
 const $ = id => document.getElementById(id);
 const put = (id,text) => { $(id).textContent=text; };
 const button = text => {
@@ -63,9 +63,25 @@ function setup(data,regions) {
   const probes=data.probes,model=choices(probes);
   if (!model.first) throw new Error('No regional samples');
   const city=code=>data.cities[code].split(',')[0];
+  const pair=comparison(probes);
+  if (pair) {
+    const [a,b]=pair;
+    put('example-story',`Two test devices in ${a.probe.region} sent the same question to that address. Which server answered? Try both networks.`);
+    for (const [i,row] of pair.entries()) {
+      const node=button(`Network ${i+1}`);
+      const answer=document.createElement('span');
+      answer.textContent=city(row.sample.code)+(Number.isFinite(row.sample.ms)?' · '+Number(row.sample.ms.toFixed(2))+' ms':'');
+      node.append(answer);
+      node.onclick=()=>show(row);
+      $('example-pair').append(node);
+    }
+    $('example').hidden=false;
+  }
   function show(row,play=true) {
     selected=row;
     const {probe,sample,index}=row;
+    for (const [i,node] of Array.from($('example-pair').children).entries())
+      node.setAttribute('aria-pressed',String(pair[i].sample.id===sample.id));
     for(const [name,pin] of pins) {
       pin.setAttribute('aria-pressed',String(name===probe.region));
       areas.get(name).classList.toggle('on',name===probe.region);
@@ -86,8 +102,11 @@ function setup(data,regions) {
     const peers=model.region(probe.region);
     const cities=new Set(peers.map(r=>r.sample.code).filter(Boolean));
     const n=new Set(peers.map(r=>r.probe.id)).size;
-    put('insight',`${probe.region} · ${n} sampled probe${n===1?'':'s'} · ${cities.size} recognized reply cit${cities.size===1?'y':'ies'}.`+
-      (peers.length>1?' Tap '+regions[probe.region].short+' again to cycle through its observations.':' Try another region to compare.'));
+    const explanation=sample.code
+      ? `The ${probe.region} device got a reply with “${sample.code}”, the code for ${city(sample.code)}.`
+      : sample.name ? 'The reply has no single city code we can identify.' : 'This test recorded no server name, so we cannot draw a connection.';
+    const spread=cities.size>1 ? ` Across the hour, ${n} test device${n===1?'':'s'} in this region saw ${cities.size} different city codes at that same address.` : '';
+    put('insight',explanation+spread+(peers.length>1?' Tap '+regions[probe.region].short+' again for another example.':''));
     const url=new URL('./',location.href);
     url.searchParams.set('record',sample.id);
     url.searchParams.set('capture',data.captured);
@@ -137,10 +156,10 @@ function setup(data,regions) {
   $('send').onclick=animate;
   $('different').onclick=()=>show(nextCity(model,selected));
   put('sample-date',data.start.slice(0,10)+' · '+data.start.slice(11,16)+'–'+data.end.slice(11,16)+' UTC');
-  put('dial-hint','Tap a region to replay a query. Tap a city to find a probe that heard from it.');
+  $('dial-hint').hidden=true;
   if (document.documentElement.classList.contains('embedded')) document.querySelector('.fine-tune').open=false;
   $('dial').hidden=false;
-  show(model.first,false);
+  show(pair?.[0] || model.first,false);
   new ResizeObserver(draw).observe(board);
   document.fonts.ready.then(draw);
 }
@@ -148,6 +167,7 @@ try {
   setup(...await Promise.all([load('replay'),load('regions')]));
 } catch {
   $('dial').hidden=true;
+  $('dial-hint').hidden=false;
   put('dial-hint','The regional replay is unavailable. Try the full measurement explorer.');
   const link=document.createElement('a');
   link.href='./#explorer';link.target='_top';link.textContent=' Open explorer';

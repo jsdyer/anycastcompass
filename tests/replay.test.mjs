@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {choices,next,nextCity} from '../web/replay-model.mjs';
+import {choices,next,nextCity,comparison} from '../web/replay-model.mjs';
 
 test('repeat taps compare distinct codes first, then other probes and missing replies',()=>{
   const p=(id,...codes)=>({id,region:'Ontario',samples:codes.map(code=>({code}))});
@@ -17,4 +17,17 @@ test('an entirely unmapped window keeps the time selector usable',()=>{
   const m=choices([{id:1,region:'Québec',samples:[{code:null,name:null}]}]);
   assert.equal(m.cities.length,0);
   assert.equal(m.first.probe.id,1);
+});
+
+test('the example compares different networks in one region using real samples',()=>{
+  const sample=(code,second)=>({code,time:`2026-01-01T00:00:${second}Z`});
+  const a={region:'Ontario',id:1,asn:10,samples:[sample('us-mia',10),sample('us-mia',25)]};
+  const b={region:'Ontario',id:2,asn:20,samples:[sample('nl-ams',10),sample('ca-van',26)]};
+  const [home,away]=comparison([a,b]);
+  assert.equal(home.sample,b.samples[1]);
+  assert.equal(away.sample,a.samples[1]);
+  assert.equal(away.index,1);
+  for (const change of [{region:'Alberta'},{id:1},{asn:'10'},{asn:null},
+    {samples:[sample(null,10)]},{samples:[sample('us-mia',10)]}])
+    assert.equal(comparison([a,{...b,...change}]),null);
 });

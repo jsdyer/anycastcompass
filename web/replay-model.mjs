@@ -26,3 +26,28 @@ export function nextCity(model,selection) {
   const at = model.cities.findIndex(r=>r.sample.code===selection.sample.code);
   return model.cities[(at+1)%model.cities.length] || selection;
 }
+
+// Pick two real observations. Prefer a Canadian and an international code in
+// the same region, then the observations nearest in time. Keep the exact times.
+export function comparison(probes) {
+  let best=null,rank=Infinity;
+  for (const [i,a] of probes.entries()) {
+    for (const b of probes.slice(i+1)) {
+      if (a.region!==b.region || !a.asn || !b.asn || String(a.asn)===String(b.asn) || a.id===b.id) continue;
+      for (const [ai,x] of a.samples.entries()) {
+        for (const [bi,y] of b.samples.entries()) {
+          if (!x.code || !y.code || x.code===y.code) continue;
+          const home=x.code.startsWith('ca-'),secondHome=y.code.startsWith('ca-');
+          // Captures span a single hour. A day of penalty keeps a cross-border
+          // example first, without suggesting that packets crossed a border.
+          const score=(home===secondHome ? 86400000 : 0)+Math.abs(Date.parse(x.time)-Date.parse(y.time));
+          if (!Number.isFinite(score) || score>=rank) continue;
+          rank=score;
+          best=[{probe:a,sample:x,index:ai},{probe:b,sample:y,index:bi}];
+          if (secondHome && !home) best.reverse();
+        }
+      }
+    }
+  }
+  return best;
+}

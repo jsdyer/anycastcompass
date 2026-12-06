@@ -5,12 +5,14 @@ Replay Canadian DNS queries on a map. See which city codes answered the same K-r
 Open https://coolcode.ca/anycastcompass/
 
 <!-- coolcode:guide -->
-Tap a province or territory to replay a recorded DNS query, or tap an answering city to find a Canadian probe that received its code. K-root is one of 13 DNS root services. Many servers share its address through anycast. For example, ca-van in a K-root reply identifies Vancouver in the operator’s directory. Compare dates to see which probes received different city codes. These samples cannot reveal the packet path or predict which server your own resolver would reach.
+Start with the two network buttons when available. Both devices asked the same address which server answered. The city in each reply can differ even within one province. Tap a province or territory to replay a recorded DNS query, or tap an answering city to find a Canadian probe that received its code. K-root is one of 13 DNS root services. Many servers share its address through anycast. For example, ca-van in a K-root reply identifies Vancouver in the operator’s directory. Compare dates to see which probes received different city codes. These samples cannot reveal the packet path or predict which server your own resolver would reach.
 <!-- /coolcode:guide -->
 
 ## Playing back a query
 
 [Replay a query](https://coolcode.ca/anycastcompass/#play) to the [K-root IPv4 address](https://www.iana.org/domains/root/servers). Tap a region again to cycle through probes and reported codes. The network selector and time slider expose each saved query, including missing TXT answers. **Inspect this measurement** opens the matching record and uses its archived capture after the daily update. The explorer below still covers all 13 roots.
+
+The opening comparison uses two devices on different networks in one estimated region, with different known city codes. It prefers one Canadian and one international code, then the closest observation times. The example updates with each capture and disappears when no pair qualifies. It shows what those two devices observed. It does not rank providers.
 
 The packet animation runs at a fixed illustrative speed. Only the displayed round-trip time comes from the measurement. Regions are estimates. The terminal buttons are labels from RIPE's directory and their order has no geographic meaning. One user may see different server codes on different networks. The query starts at a volunteer probe and never uses your device's DNS settings.
 
