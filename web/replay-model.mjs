@@ -18,6 +18,7 @@ export function choices(probes) {
   };
 }
 export function next(items,selection) {
+  if (!selection) return items[0];
   const at = items.findIndex(r=>r.probe.id===selection.probe.id && r.sample.code===selection.sample.code &&
     (r.sample.code || Boolean(r.sample.name)===Boolean(selection.sample.name)));
   return items[(at+1)%items.length];

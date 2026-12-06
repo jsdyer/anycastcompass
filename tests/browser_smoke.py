@@ -1,4 +1,5 @@
 from pathlib import Path
+import json
 import contextlib,http.server,socketserver,threading
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
@@ -91,10 +92,18 @@ with socketserver.TCPServer(('127.0.0.1',0),Handler) as server:
    assert replay.locator('#map-panel').is_visible()
    assert replay.evaluate('document.documentElement.scrollWidth <= innerWidth')
   pins=replay.locator('.pin')
+  assert pins.count()==13
   for pin in pins.all():
    pin.click()
    assert pin.get_attribute('aria-pressed')=='true'
-   assert replay.locator('#from-region').inner_text()==pin.get_attribute('title')
+   if 'no-tests' in pin.get_attribute('class'):
+    assert replay.locator('#coverage-note').is_visible()
+    assert pin.get_attribute('title') in replay.inner_text('#coverage-title')
+    assert not replay.locator('#cable').get_attribute('d')
+    assert replay.locator('#see-record').is_hidden()
+   else:
+    assert replay.locator('#from-region').inner_text()==pin.get_attribute('title')
+  replay.locator('.pin:not(.no-tests)').first.click()
   for city in replay.locator('.node').all():
    city.click()
    assert replay.locator('#to-city').inner_text().startswith(city.inner_text())
@@ -148,6 +157,34 @@ with socketserver.TCPServer(('127.0.0.1',0),Handler) as server:
   replay.click('#all-devices')
   assert replay.locator('.selected-reading').is_visible()
   assert replay.evaluate('document.documentElement.scrollWidth <= innerWidth')
+  pei=replay.get_by_role('button',name='PEI · Prince Edward Island · No tests this hour')
+  pei.focus()
+  pei.press('Enter')
+  assert 'None of the devices selected' in replay.inner_text('#coverage-reason')
+  assert replay.locator('#map-address').is_hidden()
+  assert replay.locator('#send').is_hidden()
+  assert replay.locator('#single-test').is_hidden()
+  assert replay.locator('#latest-region').get_attribute('href')=='?region=PE#map-panel'
+  assert replay.evaluate('document.documentElement.scrollWidth <= innerWidth')
+  replay.locator('.pin[title="Nova Scotia"]').click()
+  assert replay.locator('#coverage-note').is_hidden()
+  assert replay.inner_text('#from-region')=='Nova Scotia'
+  # A future hour may select a PEI device with or without a K-root test.
+  # Reuse a fixture only inside this intercepted browser request.
+  data=json.loads((ROOT/'dist/data/manitoba-example.json').read_text())
+  data['selectedRegions'].append('Prince Edward Island')
+  replay.route('**/data/replay.json',lambda route:route.fulfill(json=data))
+  url=f'http://127.0.0.1:{server.server_address[1]}/?region=PEI#map-panel'
+  replay.goto(url)
+  replay.locator('#coverage-note').wait_for()
+  assert 'included a device' in replay.inner_text('#coverage-reason')
+  data['probes'][0]['region']='Prince Edward Island'
+  replay.reload()
+  replay.locator('#map-address').wait_for()
+  assert replay.inner_text('#from-region')=='Prince Edward Island'
+  assert replay.locator('.pin[title="Prince Edward Island"]').get_attribute('aria-pressed')=='true'
+  assert replay.locator('#coverage-note').is_hidden()
+  assert replay.locator('#cable').get_attribute('d')
   assert not errors,errors
   browser.close()
  server.shutdown()

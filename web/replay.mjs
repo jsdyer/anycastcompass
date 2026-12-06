@@ -1,7 +1,9 @@
 import {duet,recordLink} from './duet.mjs';
 import {regional} from './regional.mjs';
 import {choices,next} from './replay-model.mjs';
-const lesson=new URLSearchParams(location.search).get('example')==='manitoba';
+const params=new URLSearchParams(location.search);
+const lesson=params.get('example')==='manitoba';
+const requestedRegion=params.get('region')?.toUpperCase();
 const $ = id => document.getElementById(id);
 const put = (id,text) => { $(id).textContent=text; };
 const button = text => {
@@ -18,8 +20,8 @@ async function load(name) {
 
 // Separate the small Atlantic regions at phone widths. Positions are region
 // labels on a schematic map, never locations of individual probes.
-const labels = {BC:[96,250],AB:[162,299],SK:[226,324],MB:[283,277],ON:[354,353],
-  QC:[423,277],NB:[483,346],NS:[562,363],PE:[556,293],NL:[500,218]};
+const labels = {YT:[70,113],NT:[155,146],BC:[62,254],AB:[143,300],SK:[223,335],MB:[303,269],ON:[372,354],
+  QC:[422,260],NB:[480,344],NS:[565,368],PE:[573,277],NL:[502,194]};
 const pins=new Map(),areas=new Map(),nodes=new Map();
 const board=document.querySelector('.switchboard'),wire=$('cable'),packet=$('packet');
 let selected,frame,phase=0;
@@ -67,17 +69,40 @@ function animate() {
 
 function setup(data,regions) {
   const probes=data.probes,model=choices(probes);
-  if (!model.first) throw new Error('No regional samples');
   const city=code=>data.cities[code].split(',')[0];
   const report=regional(data,row=>show(row));
-  function show(row,play=true) {
+  function selectRegion(region,row) {
     selected=row;
-    const {probe,sample,index}=row;
+    cancelAnimationFrame(frame);
+    packet.setAttribute('visibility','hidden');
+    put('flight','');
     for(const [name,pin] of pins) {
-      pin.setAttribute('aria-pressed',String(name===probe.region));
-      areas.get(name).classList.toggle('on',name===probe.region);
+      pin.setAttribute('aria-pressed',String(name===region));
+      areas.get(name).classList.toggle('on',name===region);
     }
-    for(const [code,node] of nodes) node.setAttribute('aria-pressed',String(code===sample.code));
+    for(const [code,node] of nodes) node.setAttribute('aria-pressed',String(code===row?.sample.code));
+    $('map-panel').classList.toggle('without-tests',!row);
+    $('coverage-note').hidden=$('coverage-summary').hidden=Boolean(row);
+    put('origin-label',row?'1 / Asked from':'Selected region');
+  }
+  function noTests(region) {
+    selectRegion(region,null);
+    wire.removeAttribute('d');
+    put('map-origin',region);
+    put('coverage-summary',region+' has no recorded K-root test in this hour. Select another region to try a replay.');
+    put('coverage-title','Why is there a gap in '+region+'?');
+    const selectedHere=data.selectedRegions?.includes(region);
+    put('coverage-reason',selectedHere===undefined
+      ? 'This sample has no K-root measurements assigned to this region.'
+      : selectedHere
+        ? 'The sample included a device here, but we have no K-root measurements from this region for the selected hour.'
+        : 'None of the devices selected for this sample mapped to '+region+'.');
+    $('latest-region').hidden=!lesson;
+    $('latest-region').href='?region='+regions[region].short+'#map-panel';
+  }
+  function show(row,play=true) {
+    const {probe,sample,index}=row;
+    selectRegion(probe.region,row);
     $('probe').value=String(probe.id);
     $('sample').max=probe.samples.length-1;
     $('sample').value=index;
@@ -94,9 +119,6 @@ function setup(data,regions) {
     put('latency',Number.isFinite(sample.ms) ? Number(sample.ms.toFixed(2))+' ms' : 'Unavailable');
     put('sample-time',sample.time.slice(11,19)+' UTC');
     report(row);
-    cancelAnimationFrame(frame);
-    packet.setAttribute('visibility','hidden');
-    put('flight','');
     $('see-record').href=recordLink(sample,data.captured);
     $('see-record').target='_top';
     $('send').disabled=!sample.code;
@@ -110,14 +132,14 @@ function setup(data,regions) {
     $('canada').append(area);
     areas.set(name,area);
     const available=model.region(name);
-    if (!available.length) continue;
-    const pin=button(r.short),[x,y]=labels[r.short] || [r.x,r.y];
-    pin.className='pin';
+    const pin=button(r.short==='PE'?'PEI':r.short),[x,y]=labels[r.short] || [r.x,r.y];
+    pin.className=available.length?'pin':'pin no-tests';
     pin.title=name;
-    pin.setAttribute('aria-label',r.short+' · '+name);
+    pin.setAttribute('aria-label',pin.textContent+' · '+name+(available.length?'':' · No tests this hour'));
+    if(!available.length)$('coverage-key').hidden=false;
     pin.style.left=x/6.3+'%';
     pin.style.top=y/4.3+'%';
-    pin.onclick=()=>show(next(available,selected));
+    pin.onclick=()=>available.length?show(next(available,selected)):noTests(name);
     area.classList.add('available');
     area.addEventListener('click',()=>pin.click());
     pins.set(name,pin);
@@ -165,9 +187,15 @@ function setup(data,regions) {
   toggle.hidden=!first;
   toggle.onclick=()=>openMap(panel.hidden);
   const direct=location.hash==='#map-panel';
-  openMap(direct || lesson || !first || !document.documentElement.classList.contains('embedded'));
+  const requested=[...pins].find(([name,pin])=>[regions[name].short,pin.textContent].includes(requestedRegion));
+  openMap(direct || requested || lesson || !first || !document.documentElement.classList.contains('embedded'));
   if (!first) put('replay-title','Which K-root copy answered?');
-  show((lesson&&model.latest(13685)) || first || model.first,false);
+  if(requested) {
+    const region=requested[0],row=model.region(region)[0];
+    if(row)show(row,false);
+    else noTests(region);
+  } else if(model.first)show((lesson&&model.latest(13685)) || first || model.first,false);
+  else noTests(pins.keys().next().value);
   if(direct)panel.scrollIntoView({block:'start'});
   new ResizeObserver(draw).observe(board);
   document.fonts.ready.then(draw);

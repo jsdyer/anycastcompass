@@ -5,6 +5,7 @@ import unittest
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
+from source import province
 from replay import outline, replay, REGIONS
 
 
@@ -27,6 +28,15 @@ class ReplayTests(unittest.TestCase):
                 self.assertEqual(row['province'],probe['region'])
                 count+=1
         self.assertEqual(count+data['skipped'],len(k))
+
+    def test_pei_is_mapped_and_selection_is_distinct_from_observations(self):
+        boundaries=json.loads((ROOT/'config/canada-provinces.geojson').read_text())['features']
+        region=province([-63.2,46.3],boundaries)
+        self.assertEqual(region,'Prince Edward Island')
+        data=replay(dict(records=[],selected_probes=[dict(province=region)],
+                         captured_at='',window_start='',window_end=''))
+        self.assertEqual(data['selectedRegions'],[region])
+        self.assertEqual(data['probes'],[])
 
     def test_unknown_missing_and_ambiguous_codes_have_no_endpoint(self):
         rows=[dict(id=str(i),root='K',measurement=10301,probe=1,asn=1,province='Ontario',

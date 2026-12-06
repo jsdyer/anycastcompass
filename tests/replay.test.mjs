@@ -9,6 +9,7 @@ test('repeat taps compare distinct codes first, then other probes and missing re
   assert.deepEqual(list.map(r=>r.sample.code),['a','b','a',null]);
   assert.equal(m.latest(1).index,1);
   assert.equal(next(list,list.at(-1)),list[0]);
+  assert.equal(next(list,null),list[0]);
   assert.equal(nextCity(m,list[0]).sample.code,'b');
   assert.deepEqual(m.city('a').map(r=>r.probe.id),[1,2]);
 });

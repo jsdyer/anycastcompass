@@ -29,6 +29,13 @@
 #canada,#wire {position:absolute;width:100%;height:100%;inset:0;pointer-events:none}
 #canada path {fill:#204563;stroke:#527495;stroke-width:1;fill-rule:evenodd}
 #canada path.on {fill:#39627b;stroke:var(--amber);stroke-width:2}
+#play .pin.no-tests {border:2px dashed currentColor}
+#play .pin.no-tests[aria-pressed=false] {color:#dae7f6;background:#253849}
+#play #coverage-key {margin:.5rem var(--pad) 0;text-align:center;font-size:.82rem}
+#play #coverage-summary {padding:.8rem;background:#142c40;color:#fff}
+#play #coverage-note p {line-height:1.5}
+#play #map-panel.without-tests :is(.address-tag,.reply-tag,.map-playback,.terminals,
+ .map-side>.dial-key,.region-report:not(#coverage-note),.single-test,.reading,.fine-tune,#see-record) {display:none}
 .map-label {padding:1rem var(--pad) 0;text-align:center}
 #wire {overflow:visible;z-index:1}
 #cable {fill:none;stroke:var(--amber);stroke-width:2.4;stroke-dasharray:6 4;filter:drop-shadow(0 1px 2px #081727)}
@@ -38,7 +45,7 @@
 #play button:hover:enabled {border-color:#fff;background:#254d69}
 #play .pin {position:absolute;transform:translate(-50%,-50%);z-index:2;min-width:2.55rem;min-height:2.45rem;padding:.26rem .43rem;border-radius:1.5rem;
  color:#fff;font:700 .96rem ui-monospace,monospace;box-shadow:0 2px 6px #071625}
-#play .pin[aria-pressed=true],#play #send {color:#112538;background:var(--amber);border-color:var(--amber)}
+#play .pin[aria-pressed=true],#play .pin[aria-pressed=true]:hover:enabled,#play #send,#play #send:hover:enabled {color:#112538;background:var(--amber);border-color:var(--amber)}
 #play .pin[aria-pressed=true] {box-shadow:0 0 0 4px #ffc44b50}
 .terminals {padding:1rem var(--pad) 1rem .7rem;background:#10273fed;display:grid;align-content:center;gap:.55rem}
 #servers {display:grid;gap:.4rem}

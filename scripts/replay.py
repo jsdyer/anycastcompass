@@ -71,7 +71,12 @@ def replay(current):
         code = match[1].lower() if match else None
         probe['samples'].append(dict(id=row['id'],time=row['timestamp'],name=name,ms=row.get('rtt_ms'),
             code=code if code in CITIES else None))
-    return dict(captured=current["captured_at"],start=current['window_start'],end=current['window_end'],cities=CITIES,
+    # Distinguish a region without a selected device from one whose selected
+    # device returned no K-root records. Older inputs may lack selection data.
+    selected = None
+    if 'selected_probes' in current:
+        selected = sorted({p['province'] for p in current['selected_probes']})
+    return dict(selectedRegions=selected,captured=current["captured_at"],start=current['window_start'],end=current['window_end'],cities=CITIES,
                 probes=list(probes.values()),skipped=skipped)
 
 

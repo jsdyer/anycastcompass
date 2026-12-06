@@ -67,10 +67,12 @@
     <div class="hour-board">
     <div class="map-side">
     <div class="switchboard">
-      <span class="dial-label map-label">1 / Asked from <strong id="map-origin"></strong></span>
+      <span class="dial-label map-label"><span id="origin-label">1 / Asked from</span> <strong id="map-origin"></strong></span>
+      <p id="coverage-key" class="dial-key" hidden>Dashed buttons show regions without a test this hour. Select one to see why.</p>
       <div id="origin-map" role="group" aria-label="Choose a starting province or territory">
         <svg id="canada" viewBox="0 0 630 430" aria-hidden="true"></svg>
       </div>
+      <p id="coverage-summary" class="dial-key" role="status" hidden></p>
       <div class="address-tag" id="map-address">
         <span class="dial-label">2 / Same IP in every test</span>
         <strong>193.0.14.129</strong>
@@ -89,6 +91,15 @@
     <p class="dial-key"><strong id="map-result"></strong> <a href="#region-title">Compare the whole hour ↓</a></p>
     <p class="dial-key">The dot replays one question and its reply in slow motion. The dashed line links the device, the address it asked and the city code in the answer. The actual path is unknown.</p>
     </div>
+    <section class="region-report" id="coverage-note" aria-labelledby="coverage-title" hidden>
+      <h4 id="coverage-title"></h4>
+      <p id="coverage-reason"></p>
+      <p>We need a recorded test to draw a line. Without one, we can’t tell which server would answer here or whether a request would succeed.</p>
+      <p>CoolCode checks public, connected RIPE Atlas devices with an IPv4 network number. Locations are approximate. Some devices cannot be assigned to a province or territory.</p>
+      <p>The latest map will show a replay automatically when a future sample includes a test here.</p>
+      <p><a href="https://atlas.ripe.net/docs/getting-started/become-a-host/" target="_blank" rel="noopener">Help cover your region by hosting a RIPE Atlas probe ↗</a></p>
+      <p><a id="latest-region" target="_top" hidden>Check this region in the latest sample →</a></p>
+    </section>
     <section class="region-report" aria-labelledby="region-title">
       <h4 id="region-title"></h4>
       <p id="region-lesson" aria-live="polite"></p>
