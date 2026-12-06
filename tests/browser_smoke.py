@@ -4,11 +4,14 @@ import contextlib,http.server,socketserver,threading
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 def hosting(page,base):
+    ix='https://coolcode.ca/ix-ledger/?network=AS25152#network'
     for width in [320,1200]:
         page.set_viewport_size(dict(width=width,height=940))
         page.goto(base)
+        assert page.locator(f'#k-root a[href="{ix}"]').is_visible()
         page.locator('#k-root a[href="./hosting-k-root/"]').click()
         page.wait_for_selector('#demo')
+        assert page.locator(f'a[href="{ix}"]').is_visible()
         assert page.locator('#route').get_attribute('data-to')=='remote'
         for mode,dest in [('local','local'),('other','remote'),('cached','none')]:
             page.click('[data-mode='+mode+']')

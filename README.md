@@ -6,10 +6,12 @@ Open https://coolcode.ca/anycastcompass/
 
 <!-- coolcode:guide -->
 Press Play both tests to follow two envelopes to the same address. The replies can name different cities even when both devices are in one province. Pause, move through the four steps or try another region. On the Canada map, switch devices and follow the dashed line. The address stays fixed at 193.0.14.129 even when a different city answers. A dashed region button opens a coverage note when no test was recorded there. Read across each row to see whether the same city answered that device all hour. Compare rows to see whether another device got a different city. Select a result to see the server name and round-trip time. K-root is one of 13 DNS root services. Many servers share its address through anycast. For example, ca-van in a K-root reply identifies Vancouver in the operator’s directory. Compare dates to see which probes received different city codes. These samples cannot reveal the packet path or predict which server your own resolver would reach.
-Try hosting a K-root copy, changing the route and using cached directions. Compare the host’s own expenses with RIPE NCC’s separate DNS budget.
+Try hosting a K-root copy, changing the route and using cached directions. Compare the host’s own expenses with RIPE NCC’s separate DNS budget. Open IX Ledger from the K-root explanation or hosting example to compare Canadian exchange listings for AS25152. A probe’s reply identifies its answering server.
 <!-- /coolcode:guide -->
 
 ## Hosting costs
+
+[RIPE’s peering policy](https://www.ripe.net/analyse/dns/k-root/k-root-peering-policy/) identifies AS25152 as the origin network. The [IX Ledger comparison](https://coolcode.ca/ix-ledger/?network=AS25152#network) uses independent PeeringDB snapshots. Neither the listing nor the reply traces a packet through a particular exchange.
 
 [Who pays to host K-root?](https://coolcode.ca/anycastcompass/hosting-k-root/) illustrates four fictional routing and cache cases. It sends no DNS query. The CAD estimate uses only user-entered local costs. No inputs are saved or transferred. The independent 2026 euro amounts cover the combined DNS and K-root activity in [RIPE-850 section 2.4](https://www.ripe.net/publications/docs/ripe-850/). Review the plan, [hosting FAQ](https://hosted-dns.ripe.net/faq/) and [technical requirements](https://hosted-dns.ripe.net/requirements/) annually. The build prints a reminder after the budget year. Update the dated copy and reminder together. These sources are independent of the daily observation refresh.
 
