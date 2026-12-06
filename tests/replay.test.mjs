@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {choices,next,nextCity,comparison} from '../web/replay-model.mjs';
+import {choices,next,nextCity,comparison,regionalResults} from '../web/replay-model.mjs';
 
 test('repeat taps compare distinct codes first, then other probes and missing replies',()=>{
   const p=(id,...codes)=>({id,region:'Ontario',samples:codes.map(code=>({code}))});
@@ -30,4 +30,14 @@ test('the example compares different networks in one region using real samples',
   for (const change of [{region:'Alberta'},{id:1},{asn:'10'},{asn:null},
     {samples:[sample(null,10)]},{samples:[sample('us-mia',10)]}])
     assert.equal(comparison([a,{...b,...change}]),null);
+});
+
+test('hour counts include missing tests and keep the latest example per device and city',()=>{
+  const p=(region,...codes)=>({region,samples:codes.map(code=>({code}))});
+  const result=regionalResults([p('A','x',null,'y','x'),p('A','y'),p('B','z')],'A');
+  assert.deepEqual(result.codes,['x','y']);
+  assert.equal(result.incomplete,true);
+  assert.equal(result.changing,1);
+  assert.equal(result.devices.length,2);
+  assert.deepEqual(result.devices[0].groups.map(g=>[g.code,g.count,g.row.index]),[['x',2,3],[null,1,1],['y',1,2]]);
 });

@@ -160,3 +160,36 @@
  #narration {padding:.65rem .75rem;font-size:.9rem}
  #stage-title {font-size:1rem}
 }
+
+/* Keep the hour of evidence beside the single animated test. */
+#map-panel {scroll-margin-top:.75rem}
+#play .map-heading {font-size:clamp(1.35rem,2vw,1.85rem)}
+.hour-board {display:grid;grid-template-columns:minmax(0,1.45fr) minmax(18rem,1fr);border-block:1px solid var(--edge)}
+.map-side {min-width:0}
+.hour-board .switchboard {grid-template-columns:minmax(0,1fr);border-top:0}
+.hour-board .terminals {padding:.7rem var(--pad)}
+.hour-board #servers {display:flex;flex-wrap:wrap}
+#play .hour-board .node {font-size:.88rem;padding:.4rem .55rem;min-height:2.3rem}
+.map-playback {padding:.8rem var(--pad) 0;display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}
+#flight {font-size:.92rem;color:var(--mint)}
+#play .region-report {background:#10273f;margin:0;border:0;border-radius:0;padding:var(--pad);min-width:0}
+.region-report h4 {margin:0;font:700 1.12rem/1.35 system-ui;color:#fff}
+#region-lesson {margin:.5rem 0;color:#f1f8ff;line-height:1.45}
+.strip-key {font-size:.89rem;color:var(--dim);margin:.65rem 0}
+.device-history {padding:.8rem 0;border-top:1px solid var(--edge)}
+.history-head {display:flex;justify-content:space-between;gap:.3rem .8rem;flex-wrap:wrap;color:#f2f9ff}
+.history-head span {color:var(--dim);font-size:.88rem}
+.test-strip {display:flex;gap:2px;margin:.65rem 0}
+.test-strip i {flex:1;height:1.15rem;border-radius:2px}
+.test-strip i.chosen {outline:2px solid white;outline-offset:1px}
+#play .history-choice {display:flex;align-items:center;gap:.5rem;width:100%;margin:.35rem 0 0;border-left:6px solid var(--city-colour);text-align:left;min-height:44px}
+.history-choice span {margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
+#play .history-choice[aria-pressed=true] {background:#20435c;border-color:var(--city-colour)}
+#play .history-choice[aria-pressed=true] strong:before {content:'✓ '}
+.single-test {padding:1rem var(--pad);background:#16324d}
+.single-test p {margin:.35rem 0 0}
+.single-test strong {display:block;margin-top:.35rem;color:var(--mint)}
+#play .map-hour {color:var(--amber)}
+@media(max-width:900px){.hour-board{grid-template-columns:minmax(0,1fr)}}
+.selected-reading {display:block;padding:.35rem 0;font-size:.9rem}
+#single-test,#region-title {scroll-margin-top:1rem}

@@ -51,3 +51,21 @@ export function comparison(probes) {
   }
   return best;
 }
+
+// Count every test, including missing answers. A device may report several
+// cities, so keep the sequence as well as the most recent test for each code.
+export function regionalResults(probes,region) {
+  const devices=probes.filter(p=>p.region===region&&p.samples.length).map(probe=>{
+    const groups=new Map();
+    probe.samples.forEach((sample,index)=>{
+      const code=sample.code||null;
+      const count=(groups.get(code)?.count||0)+1;
+      groups.set(code,{code,count,row:{probe,sample,index}});
+    });
+    return {probe,groups:[...groups.values()].sort((a,b)=>b.count-a.count)};
+  });
+  const codes=[...new Set(devices.flatMap(d=>d.groups.map(g=>g.code)).filter(Boolean))];
+  const changing=devices.filter(d=>d.groups.filter(g=>g.code).length>1).length;
+  const incomplete=devices.some(d=>d.groups.some(g=>!g.code));
+  return {devices,codes,changing,incomplete};
+}

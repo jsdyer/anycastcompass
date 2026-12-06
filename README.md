@@ -5,12 +5,14 @@ Replay Canadian DNS queries on a map. See which city codes answered the same K-r
 Open https://coolcode.ca/anycastcompass/
 
 <!-- coolcode:guide -->
-Press Play both tests to follow two envelopes to the same address. The replies can name different cities even when both devices are in one province. Pause, move through the four steps or try another region. Open the Canada map to explore individual tests. Tap a province or territory to replay a recorded DNS query, or tap an answering city to find a Canadian probe that received its code. K-root is one of 13 DNS root services. Many servers share its address through anycast. For example, ca-van in a K-root reply identifies Vancouver in the operator’s directory. Compare dates to see which probes received different city codes. These samples cannot reveal the packet path or predict which server your own resolver would reach.
+Press Play both tests to follow two envelopes to the same address. The replies can name different cities even when both devices are in one province. Pause, move through the four steps or try another region. On the Canada map, pick a province or territory. Read across each row to see whether the same city answered that device all hour. Compare rows to see whether another device got a different city. Select a result to see the server name and round-trip time. K-root is one of 13 DNS root services. Many servers share its address through anycast. For example, ca-van in a K-root reply identifies Vancouver in the operator’s directory. Compare dates to see which probes received different city codes. These samples cannot reveal the packet path or predict which server your own resolver would reach.
 <!-- /coolcode:guide -->
 
 ## Playing back a query
 
 [Replay a query](https://coolcode.ca/anycastcompass/#play) to the [K-root IPv4 address](https://www.iana.org/domains/root/servers). Tap a region again to cycle through probes and reported codes. The network selector and time slider expose each saved query, including missing TXT answers. **Inspect this measurement** opens the matching record and uses its archived capture after the daily update. The explorer below still covers all 13 roots.
+
+The [saved Manitoba example](https://coolcode.ca/anycastcompass/?example=manitoba#map-panel) uses the archived 5 December 2026 capture. Probe 13685 received the Miami code in all 15 tests, while probe 12093 received Amsterdam in all 15. Both locations are estimates. The named cities identify replies. They do not establish the physical route. Grey blocks count tests without an identifiable city.
 
 The four steps show the devices, outgoing questions, returning city codes and measured round trips. Playback groups independent tests for illustration. The envelopes take the same time on screen, regardless of the measured times. Each step can be selected directly. Reduced motion keeps the envelopes stationary during each step. Expand the evidence below the comparison for exact times and links to the individual records. The compact embed starts with the Canada map collapsed when a comparison is available.
 
@@ -18,7 +20,7 @@ The opening comparison uses two devices on different networks in one estimated r
 
 The packet animation runs at a fixed illustrative speed. Only the displayed round-trip time comes from the measurement. Regions are estimates. The terminal buttons are labels from RIPE's directory and their order has no geographic meaning. One user may see different server codes on different networks. The query starts at a volunteer probe and never uses your device's DNS settings.
 
-The normal offline build runs `scripts/replay.py` against the latest validated capture and the reviewed city lookup in `scripts/compare.py`. It projects and simplifies the bundled Natural Earth boundaries and writes two small JSON files. Probes without a known region stay in the explorer. Unrecognized answers never get a guessed city. To extend the lookup, verify codes against RIPE's directories below, edit `CITIES`, run the tests and build, then publish through the normal Pages workflow. The compact `?embed=1#play` view uses the same data and skips the full explorer download.
+The normal offline build runs `scripts/replay.py` against the latest validated capture and the reviewed city lookup in `scripts/compare.py`. It projects and simplifies the bundled Natural Earth boundaries and writes the map, latest replay and a separate replay built from the pinned archive. Probes without a known region stay in the explorer. Unrecognized answers never get a guessed city. To extend the lookup, verify codes against RIPE's directories below, edit `CITIES`, run the tests and build, then publish through the normal Pages workflow. The compact `?embed=1#play` view uses the same data and skips the full explorer download.
 
 ## Sources and interpretation
 

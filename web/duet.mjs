@@ -14,7 +14,7 @@ export function recordLink(sample,captured) {
   return url;
 }
 
-export function duet(data,onRegion) {
+export function duet(data,onRegion,preferredRegion) {
   const initial=comparison(data.probes);
   if (!initial) return null;
   const groups=new Map();
@@ -123,6 +123,6 @@ export function duet(data,onRegion) {
     onRegion(lanes[0].row);
   };
   $('example').hidden=false;
-  select(initial[0].probe.region);
-  return initial[0];
+  select(pairs.has(preferredRegion)?preferredRegion:initial[0].probe.region);
+  return lanes[0].row;
 }

@@ -56,7 +56,7 @@ with socketserver.TCPServer(('127.0.0.1',0),Handler) as server:
   assert not replay.locator('#explorer').is_visible()
   assert replay.evaluate('document.documentElement.scrollWidth <= innerWidth')
   assert 'anycast' in replay.locator('.dial-explain').inner_text()
-  assert 'actual path is unknown' in replay.locator('.dial-key').inner_text()
+  assert 'actual path is unknown' in replay.locator('.dial-key').last.inner_text()
   if replay.locator('#example').is_visible():
    assert not replay.locator('#map-panel').is_visible()
    assert replay.locator('.transit b').all_inner_texts()==['193.0.14.129']*2
@@ -107,6 +107,23 @@ with socketserver.TCPServer(('127.0.0.1',0),Handler) as server:
   replay.locator('#see-record').click()
   replay.locator('#detail').wait_for()
   assert replay.locator('#rows tr').count()==1
+  assert not errors,errors
+  replay.goto(f'http://127.0.0.1:{server.server_address[1]}/?example=manitoba#map-panel')
+  replay.locator('.history-choice').first.wait_for()
+  assert replay.locator('#compare-region').input_value()=='Manitoba'
+  assert replay.locator('.history-choice span').all_text_contents()==['15 of 15']*2
+  assert 'Miami' in replay.inner_text('#map-result')
+  assert '65.29 ms' in replay.inner_text('#one-time')
+  replay.locator('.history-choice').last.click()
+  assert 'Amsterdam' in replay.inner_text('#map-result')
+  assert '96.6 ms' in replay.inner_text('#one-time')
+  assert replay.locator('.test-strip i.chosen').count()==1
+  replay.locator('.pin[title=Ontario]').click()
+  replay.click('#all-devices')
+  replay.locator('.history-choice').last.click()
+  replay.click('#all-devices')
+  assert replay.locator('.selected-reading').is_visible()
+  assert replay.evaluate('document.documentElement.scrollWidth <= innerWidth')
   assert not errors,errors
   browser.close()
  server.shutdown()

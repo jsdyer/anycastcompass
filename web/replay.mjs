@@ -1,5 +1,7 @@
 import {duet,recordLink} from './duet.mjs';
-import {choices,next,nextCity} from './replay-model.mjs';
+import {regional} from './regional.mjs';
+import {choices,next} from './replay-model.mjs';
+const lesson=new URLSearchParams(location.search).get('example')==='manitoba';
 const $ = id => document.getElementById(id);
 const put = (id,text) => { $(id).textContent=text; };
 const button = text => {
@@ -41,14 +43,19 @@ function draw() {
 function animate() {
   cancelAnimationFrame(frame);
   packet.setAttribute('visibility','hidden');
+  const answer=selected.sample.code?'Reply received · '+$('to-city').textContent:'';
+  put('flight',answer);
   if (!selected.sample.code || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const start=performance.now(),duration=1650;
+  const start=performance.now(),duration=3600;
   const tick=now=>{
     phase=Math.max(0,(now-start)/duration);
     if (phase>=1 || !wire.hasAttribute('d')) {
       packet.setAttribute('visibility','hidden');
+      put('flight',answer);
       return;
     }
+    const caption=phase<.5?'Asking 193.0.14.129 →':'← Reply names '+$('to-city').textContent;
+    if($('flight').textContent!==caption)put('flight',caption);
     const distance=1-Math.abs(2*phase-1);
     const point=wire.getPointAtLength(wire.getTotalLength()*distance);
     packet.setAttribute('cx',point.x);
@@ -64,6 +71,7 @@ function setup(data,regions) {
   const probes=data.probes,model=choices(probes);
   if (!model.first) throw new Error('No regional samples');
   const city=code=>data.cities[code].split(',')[0];
+  const report=regional(data,row=>show(row));
   function show(row,play=true) {
     selected=row;
     const {probe,sample,index}=row;
@@ -84,18 +92,13 @@ function setup(data,regions) {
     put('host-name',sample.name || 'No TXT answer recorded');
     put('latency',Number.isFinite(sample.ms) ? Number(sample.ms.toFixed(2))+' ms' : 'Unavailable');
     put('sample-time',sample.time.slice(11,19)+' UTC');
-    const peers=model.region(probe.region);
-    const cities=new Set(peers.map(r=>r.sample.code).filter(Boolean));
-    const n=new Set(peers.map(r=>r.probe.id)).size;
-    const explanation=sample.code
-      ? `The ${probe.region} device got a reply with “${sample.code}”, the code for ${city(sample.code)}.`
-      : sample.name ? 'The reply has no single city code we can identify.' : 'This test recorded no server name, so we cannot draw a connection.';
-    const spread=cities.size>1 ? ` Across the hour, ${n} test device${n===1?'':'s'} in this region saw ${cities.size} different city codes at that same address.` : '';
-    put('insight',explanation+spread+(peers.length>1?' Tap '+regions[probe.region].short+' again for another example.':''));
+    report(row);
+    cancelAnimationFrame(frame);
+    packet.setAttribute('visibility','hidden');
+    put('flight','');
     $('see-record').href=recordLink(sample,data.captured);
     $('see-record').target='_top';
     $('send').disabled=!sample.code;
-    $('different').disabled=!model.cities.length || (model.cities.length===1 && Boolean(sample.code));
     draw();
     if (play) animate();
   }
@@ -134,13 +137,22 @@ function setup(data,regions) {
     const probe=selected.probe,index=Number($('sample').value);
     show({probe,index,sample:probe.samples[index]});
   };
-  $('send').onclick=animate;
-  $('different').onclick=()=>show(nextCity(model,selected));
+  $('send').onclick=()=>{
+    if(board.getBoundingClientRect().top<0)board.scrollIntoView({block:'start'});
+    animate();
+  };
   put('sample-date',data.start.slice(0,10)+' · '+data.start.slice(11,16)+'–'+data.end.slice(11,16)+' UTC');
+  put('map-hour',(lesson?'Saved Manitoba example · ':'')+$('sample-date').textContent);
+  if(lesson){
+    put('sample-date',$('map-hour').textContent+' · The explorer below opens on the latest capture.');
+    const link=$('lesson-link').querySelector('a');
+    link.href='./#map-panel';
+    link.textContent='Return to the latest hour across Canada →';
+  }
   $('dial-hint').hidden=true;
   if (document.documentElement.classList.contains('embedded')) document.querySelector('#map-panel .fine-tune').open=false;
   $('dial').hidden=false;
-  const first=duet(data,row=>show(row,false));
+  const first=duet(data,row=>show(row,false),lesson?'Manitoba':null);
   const toggle=$('map-toggle'),panel=$('map-panel');
   function openMap(open) {
     panel.hidden=!open;
@@ -150,14 +162,16 @@ function setup(data,regions) {
   }
   toggle.hidden=!first;
   toggle.onclick=()=>openMap(panel.hidden);
-  openMap(!first || !document.documentElement.classList.contains('embedded'));
+  const direct=location.hash==='#map-panel';
+  openMap(direct || lesson || !first || !document.documentElement.classList.contains('embedded'));
   if (!first) put('replay-title','Which K-root copy answered?');
-  show(first || model.first,false);
+  show((lesson&&model.latest(13685)) || first || model.first,false);
+  if(direct)panel.scrollIntoView({block:'start'});
   new ResizeObserver(draw).observe(board);
   document.fonts.ready.then(draw);
 }
 try {
-  setup(...await Promise.all([load('replay'),load('regions')]));
+  setup(...await Promise.all([load(lesson?'manitoba-example':'replay'),load('regions')]));
 } catch {
   $('dial').hidden=true;
   $('dial-hint').hidden=false;

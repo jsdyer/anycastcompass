@@ -60,32 +60,51 @@
     </div>
     <button type="button" id="map-toggle" aria-controls="map-panel" aria-expanded="true">Hide the Canada map ↑</button>
     <div id="map-panel">
-    <h3 class="map-heading">Explore individual tests across Canada</h3>
-    <p class="dial-key">Pick a <b>region</b> or a <b>reply city</b>. The dot carries the question out and the reply back. The dashed line links the labels. The actual path is unknown.</p>
+    <h3 class="map-heading">Did the same city answer every time?</h3>
+    <p class="dial-key">Was that reply a one-off? Pick a <b>province or territory</b> and compare a whole hour of tests. The network routes each question to a copy of K-root. You learn which one answered from the city code in its reply.</p>
+    <p id="lesson-link" class="dial-note"><a href="?example=manitoba#map-panel" target="_top">Try the Manitoba example · Miami and Amsterdam</a></p>
+    <p class="map-hour dial-note" id="map-hour"></p>
+    <div class="hour-board">
+    <div class="map-side">
     <div class="switchboard">
       <div id="origin-map" role="group" aria-label="Choose a starting province or territory">
         <svg id="canada" viewBox="0 0 630 430" aria-hidden="true"></svg>
         <span class="dial-label map-label">1 / Asked from</span>
       </div>
-      <div class="terminals"><span class="dial-label">2 / City named in reply</span><div id="servers" role="group" aria-label="Replay a reply from this city code"></div></div>
+      <div class="terminals"><span class="dial-label">2 / Find a saved reply by city</span><div id="servers" role="group" aria-label="Replay a reply from this city code"></div></div>
       <svg id="wire" aria-hidden="true"><path id="cable"></path><circle id="packet" r="6" visibility="hidden"/></svg>
+    </div>
+    <p class="dial-key"><strong id="map-result"></strong> <a href="#region-title">Compare the whole hour ↓</a></p>
+    <div class="map-playback">
+      <button type="button" id="send">▶ Replay this test</button>
+      <span id="flight" aria-hidden="true"></span>
+    </div>
+    <p class="dial-key">The dot replays one question and its reply in slow motion. The dashed line connects two labels. The actual path is unknown.</p>
+    </div>
+    <section class="region-report" aria-labelledby="region-title">
+      <h4 id="region-title"></h4>
+      <p id="region-lesson" aria-live="polite"></p>
+      <p class="strip-key">Every device asked the same address, <strong>193.0.14.129</strong>. Each block is one test, earliest first. Each colour stands for a city. The outline marks the selected test. Choose a city below to replay its latest result on that device.</p>
+      <div id="region-results"></div>
+      <button id="all-devices" aria-controls="region-results" hidden></button>
+    </section>
+    </div>
+    <div class="single-test" id="single-test">
+      <span class="dial-label">One test from the selected row</span>
+      <p id="one-question"></p><strong id="one-answer"></strong><p id="one-time"></p>
+
     </div>
     <div class="reading" role="status" aria-atomic="true">
       <div><span class="dial-label">Estimated region</span><strong id="from-region"></strong><small id="from-network"></small></div>
       <div><span class="dial-label">City code points to</span><strong id="to-city"></strong><small id="host-name"></small></div>
       <div><span class="dial-label">Time to get a reply</span><strong id="latency"></strong><small id="sample-time"></small></div>
     </div>
-    <div class="dial-controls">
-      <button type="button" id="send">▶ Replay query</button>
-      <button type="button" id="different">Try another reply →</button>
-      </div>
-    <p class="dial-note" id="insight" aria-live="polite"></p>
-    <details class="fine-tune" open><summary>Choose a network and time</summary><div class="dial-controls">
+    <details class="fine-tune" open><summary>Inspect another device or move through its tests</summary><div class="dial-controls">
       <label>Test device (probe)<select id="probe"></select></label>
       <label>Saved query <output id="position" for="sample"></output><input id="sample" type="range" min="0" step="1"></label>
     </div></details>
 
-    <p class="dial-note">These are saved RIPE Atlas tests. Each probe is a volunteer test device. AS numbers identify networks. The city comes from the name the server returned and cannot confirm its physical location. Times are measured in milliseconds (ms). The animation is slowed down. Your connection is never tested.</p>
+    <p class="dial-note">A probe is a volunteer test device. AS numbers identify networks. RIPE Atlas estimates the starting region. A city code is the server’s label. It cannot verify its physical location or explain why routing picked it. These tests cover K-root during this hour. They tell us nothing about where all your other internet traffic goes.</p>
     <div class="dial-links"><a id="see-record" href="#explorer">Inspect this measurement</a><a id="open-full" href="./#play" target="_top">Open Anycast Compass ↗</a><a href="https://hosted-dns.ripe.net/nodes/" target="_blank" rel="noopener">RIPE city codes ↗</a></div>
     </div>
   </div>

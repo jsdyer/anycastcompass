@@ -1,4 +1,5 @@
 """Build the K-root replay from the same capture and codebook as the explorer."""
+import gzip
 import json
 from math import cos, radians, sin
 from compare import CITIES, CITY_NAME, MEASUREMENT
@@ -75,5 +76,10 @@ def replay(current):
 
 
 def write_replay(root,stage,current):
-    for name, obj in [('regions',outline(root)),('replay',replay(current))]:
+    # Preserve the worked example across daily refreshes. The underlying
+    # measurement links still open the matching capture in the full explorer.
+    source=root/'archive/2026-12/20261205T205535Z-2d3a9afb3114.json.gz'
+    with gzip.open(source,'rt',encoding='utf-8') as stream:
+        example=replay(json.load(stream))
+    for name, obj in [('regions',outline(root)),('replay',replay(current)),('manitoba-example',example)]:
         (stage/'data'/f'{name}.json').write_text(json.dumps(obj,ensure_ascii=False,separators=(',',':')))
