@@ -3,6 +3,24 @@ import json
 import contextlib,http.server,socketserver,threading
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
+def hosting(page,base):
+    for width in [320,1200]:
+        page.set_viewport_size(dict(width=width,height=940))
+        page.goto(base)
+        page.locator('#k-root a[href="./hosting-k-root/"]').click()
+        page.wait_for_selector('#demo')
+        assert page.locator('#route').get_attribute('data-to')=='remote'
+        for mode,dest in [('local','local'),('other','remote'),('cached','none')]:
+            page.click('[data-mode='+mode+']')
+            assert page.locator('#route').get_attribute('data-to')==dest
+            assert ('193.0.14.129' in page.inner_text('#address'))==(dest!='none')
+        page.fill('#once','1200')
+        page.fill('#monthly','25')
+        assert '$1,500.00' in page.inner_text('#cost')
+        page.fill('#monthly','-1')
+        assert '$1,500.00' not in page.inner_text('#cost')
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+
 class Handler(http.server.SimpleHTTPRequestHandler):
  def __init__(self,*args,**kwargs):super().__init__(*args,directory=str(ROOT/'dist'),**kwargs)
  def log_message(self,*args):pass
@@ -12,7 +30,7 @@ with socketserver.TCPServer(('127.0.0.1',0),Handler) as server:
   browser=p.chromium.launch();page=browser.new_page(viewport={'width':1280,'height':900});errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
   page.goto(f'http://127.0.0.1:{server.server_address[1]}/');page.locator('#rows tr').first.wait_for(timeout=60000)
   assert 'one of 13 root services' in page.locator('#k-root').inner_text()
-  assert page.locator('#k-root a').get_attribute('href') == 'https://www.ripe.net/analyse/dns/k-root/'
+  assert page.locator('#k-root a').first.get_attribute('href') == 'https://www.ripe.net/analyse/dns/k-root/'
   page.locator('#query').fill('zzzz_no_such_record_5938');assert page.locator('#rows tr').count()==0;assert page.locator('#empty').is_visible()
   page.locator('#query').fill('');page.locator('#rows tr button').first.click();assert page.locator('#detail').is_visible()
   with page.expect_download() as download:page.locator('#export').click()
@@ -185,6 +203,7 @@ with socketserver.TCPServer(('127.0.0.1',0),Handler) as server:
   assert replay.locator('.pin[title="Prince Edward Island"]').get_attribute('aria-pressed')=='true'
   assert replay.locator('#coverage-note').is_hidden()
   assert replay.locator('#cable').get_attribute('d')
+  hosting(page,f'http://127.0.0.1:{server.server_address[1]}/')
   assert not errors,errors
   browser.close()
  server.shutdown()

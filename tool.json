@@ -1,7 +1,7 @@
 {
   "id": "anycastcompass",
   "title": "Anycast Compass",
-  "description": "Replay Canadian DNS queries on a map. See which city codes answered the same K-root address, compare dates and download RIPE Atlas observations.",
+  "description": "Replay Canadian DNS queries on a map. See which city codes answered the same K-root address, compare dates and see who pays to host a root server.",
   "category": "liminal-tools",
   "tags": [
     "DNS",
@@ -10,7 +10,9 @@
     "anycast",
     "root servers",
     "Canadian networks",
-    "latency"
+    "latency",
+    "root server hosting",
+    "DNS costs"
   ],
   "icon": "history",
   "url": "/anycastcompass/",

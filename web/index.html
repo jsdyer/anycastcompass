@@ -13,7 +13,7 @@
     <p class="eyebrow" id="eyebrow">DNS ROOTS / CANADIAN MEASUREMENT PROBES</p>
     <h1><span class="bearing" aria-hidden="true"></span>{{TITLE}}</h1>
     <p class="intro" id="intro">When you visit a website, the Domain Name System (DNS) helps your device find its address. A root server can point the search in the right direction. Which server does a Canadian network reach?</p>
-    <nav aria-label="Explore Anycast Compass"><a href="#play">Replay a DNS query</a><a href="#k-root">What is K-root?</a><a href="#explorer">Explore all replies</a><a href="./compare/">Compare dates</a></nav>
+    <nav aria-label="Explore Anycast Compass"><a href="#play">Replay a DNS query</a><a href="#k-root">What is K-root?</a><a href="./hosting-k-root/">Who pays for K-root?</a><a href="#explorer">Explore all replies</a><a href="./compare/">Compare dates</a></nav>
   </div>
   <aside class="receipt"><span>OBSERVATION DIARY</span><strong id="archive-count">—</strong><p id="archive-date">Preparing the record</p><a href="./data/history.json">Download archive index</a></aside>
 </section>
@@ -133,6 +133,7 @@
     <h2 id="what-k">What is K-root?</h2>
     <p>The Domain Name System (DNS) helps turn names like <strong>coolcode.ca</strong> into internet addresses. When your DNS resolver needs directions, a root server can tell it which servers handle <strong>.ca</strong>.</p>
     <p><a href="https://www.ripe.net/analyse/dns/k-root/">K-root</a> is one of 13 root services, named A through M. RIPE NCC runs <code>k.root-servers.net</code> on many servers around the world. They share an address through <strong>anycast</strong>. Internet routing decides which one answers, even when another is closer on a map.</p>
+    <p><a href="./hosting-k-root/">Put a K-root copy inside an internet provider →</a> See who pays and why a saved answer can skip both copies.</p>
   </div>
   <div class="decode">
     <h3>How to read a reply</h3>

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Build a browser tool using Python's standard library; no network required."""
+from datetime import date
 from html import escape
 import json
 from pathlib import Path
@@ -42,6 +43,8 @@ def metadata(root=ROOT):
 
 def build(root=ROOT):
     tool = metadata(root)
+    if date.today().year > 2026:
+        print("::warning::Review the dated hosting FAQ, requirements and DNS budget in web/hosting-k-root/")
     output = root / "dist"
     if output.is_symlink():
         raise ValueError("dist must not be a symlink")

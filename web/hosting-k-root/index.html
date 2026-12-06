@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who pays to host a K-root DNS server? | Anycast Compass</title>
+<meta name="description" content="Put a K-root server inside an ISP. See who pays, who gets access, how routing changes and why a nearby root server may make no difference to your lookup.">
+<link rel="canonical" href="https://coolcode.ca/anycastcompass/hosting-k-root/">
+<meta property="og:title" content="Who pays to host a K-root DNS server?">
+<meta property="og:description" content="Try a local DNS root node. Follow the same IP address, switch the route and see when a cached answer skips the root entirely.">
+<meta property="og:url" content="https://coolcode.ca/anycastcompass/hosting-k-root/"><meta property="og:type" content="article">
+<link rel="icon" href="../compass.svg"><link rel="stylesheet" href="screen.css">
+<script type="module" src="host.mjs"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+</head><body data-tool="anycastcompass"><main>
+<nav><a href="../">← Anycast Compass</a><a href="#budget">Operator budget</a><a href="#requirements">Host requirements</a></nav>
+<header><img src="../compass.svg" width="68" height="68" alt=""><div><small>Inside the Domain Name System</small><h1>Who pays to host a K-root DNS server?</h1></div></header>
+<p class="lead">Your internet provider can supply a computer that answers questions about the root of the internet’s naming system. The provider pays to house and connect it. RIPE NCC manages it for free. The surprising part? Even the host’s own staff don’t get a login to that server.</p>
+<section><h2>What changes if your provider hosts a copy?</h2>
+<p>Imagine your provider’s resolver needs directions to the servers for <b>.ca</b>. In this example it chooses K-root whenever it needs to ask a root server. Try adding a local copy, then try the same lookup with the directions already saved.</p>
+<div id="demo" hidden>
+<div class="buttons" role="group" aria-label="Try a network scenario">
+<button data-mode="remote">No local copy</button><button data-mode="local">Host a copy</button><button data-mode="other">Prefer a distant route</button><button data-mode="cached">Use saved directions</button>
+</div>
+<div class="diagram" id="route" aria-hidden="true">
+<div class="resolver">Your provider’s resolver<small id="cache"></small></div>
+<div id="address"></div>
+<svg viewBox="0 0 400 62" preserveAspectRatio="none" aria-hidden="true">
+<path class="local" d="M200 0V14Q200 24 190 24H110Q100 24 100 34V57M94 50L100 57L106 50"/>
+<path class="remote" d="M200 0V14Q200 24 210 24H290Q300 24 300 34V57M294 50L300 57L306 50"/>
+</svg>
+<div class="nodes"><div class="local"><small>Inside your provider</small><b id="local"></b><span id="near"></span></div>
+<div class="remote"><small>On another network</small><b>K-root copy</b><span id="far"></span></div></div>
+</div>
+<p id="answer" role="status"></p>
+</div>
+<p>Every copy shares the IPv4 address <b>193.0.14.129</b>. Internet routing can favour a distant copy even with a local one present. If the resolver has a valid cached referral, it can skip the root step. This helps explain why hosting a node often has little effect on browsing speed.</p>
+<p class="note">This illustration sends no DNS test. Real resolvers can choose another root service. A root referral is only one step towards finding a website’s address.</p>
+<a href="../?example=manitoba#map-panel">See real Manitoba tests that got different city codes at the same address →</a></section>
+<section id="budget"><h2>What does RIPE NCC budget for DNS?</h2>
+<div class="figures"><div><small>Host’s management fee</small><strong>€0</strong>RIPE NCC runs the node.</div>
+<div><small>2026 DNS and K-root cost budget</small><strong>€840,000</strong>Across several DNS services.</div></div>
+<p>RIPE NCC also lists €170,000 of planned capital expenditure separately. The operating figure covers more than K-root, including reverse DNS and support for some country domains. Dividing it by the number of K-root sites would give a misleading cost per server.</p>
+<p>The plan shows a 20% cut in the activity’s cost budget. RIPE attributes it to internal restructuring and moving staff allocations to other teams. The percentage alone says little about the number of servers in service.</p>
+<p><a href="https://www.ripe.net/publications/docs/ripe-850/">Final 2026 activity plan, section 2.4</a> · <a href="https://hosted-dns.ripe.net/faq/">Hosting costs, access and performance</a></p>
+<div id="calculator" hidden><h3>What would your network spend?</h3>
+<p>Enter your own Canadian dollar estimates. Include equipment and setup once, then any extra space, electricity, bandwidth and staff costs each month. RIPE NCC does not reimburse them.</p>
+<div class="figures"><label>One-time cost (CAD)<input id="once" type="number" min="0" max="100000000" step=".01" placeholder="Enter amount"></label>
+<label>Monthly cost (CAD)<input id="monthly" type="number" min="0" max="100000000" step=".01" placeholder="Enter amount"></label></div>
+<p id="cost" role="status">Enter both amounts, including any zero, to see a first-year estimate.</p>
+<small>These estimates stay in the page. The operator’s euro budget is separate.</small></div></section>
+<section id="requirements"><h2>Could a home server qualify?</h2>
+<p>Matching the hardware is only one part. RIPE expects professional facilities with reliable backup power, physical security and suitable network routing. It reviews hosting requests.</p>
+<ul><li>K-root needs at least four CPUs, 8 GB of memory, 250 GB of storage and two gigabit Ethernet interfaces.</li>
+<li>A suitable dedicated server or a fully virtualized machine with fixed resources can qualify. A Docker container alone falls short.</li>
+<li>RIPE needs remote management access. The host must arrange routing and full internet transit for IPv4 and IPv6.</li></ul>
+<p>Connecting through an internet exchange is one option. Exchange port charges vary. <a href="/ix-ledger/port-fees/">Compare five Canadian exchanges</a>.</p>
+<p><a href="https://hosted-dns.ripe.net/requirements/">RIPE technical requirements</a> · <a href="https://hosted-dns.ripe.net/nodes/">Hosted node directory</a> · <a href="https://www.iana.org/domains/root/servers">IANA root addresses</a></p></section>
+<footer>Hosting rules and 2026 budget reviewed 6 December 2026. Check the linked documents for changes. <a href="../compare/">Compare Canadian observations</a> · <a href="https://coolcode.ca/">CoolCode</a></footer>
+</main></body></html>
