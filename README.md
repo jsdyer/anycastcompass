@@ -1,12 +1,20 @@
 # Anycast Compass
 
-See which DNS root servers answer Canadian probes. Explore K-root city codes, compare replies from two dates and download RIPE Atlas observations.
+Replay Canadian DNS queries on a map. See which city codes answered the same K-root address, compare dates and download RIPE Atlas observations.
 
 Open https://coolcode.ca/anycastcompass/
 
 <!-- coolcode:guide -->
-K-root is one of 13 DNS root services. Many servers share its address through anycast. Select a city to see individual replies from Canadian RIPE Atlas probes. For example, ca-van in a K-root reply identifies Vancouver in the operator’s directory. Compare dates to see which probes received different city codes. These samples cannot reveal the packet path or predict which server your own resolver would reach.
+Tap a province or territory to replay a recorded DNS query, or tap an answering city to find a Canadian probe that received its code. K-root is one of 13 DNS root services. Many servers share its address through anycast. For example, ca-van in a K-root reply identifies Vancouver in the operator’s directory. Compare dates to see which probes received different city codes. These samples cannot reveal the packet path or predict which server your own resolver would reach.
 <!-- /coolcode:guide -->
+
+## Playing back a query
+
+[Replay a query](https://coolcode.ca/anycastcompass/#play) to the [K-root IPv4 address](https://www.iana.org/domains/root/servers). Tap a region again to cycle through probes and reported codes. The network selector and time slider expose each saved query, including missing TXT answers. **Inspect this measurement** opens the matching record and uses its archived capture after the daily update. The explorer below still covers all 13 roots.
+
+The packet animation runs at a fixed illustrative speed. Only the displayed round-trip time comes from the measurement. Regions are estimates. The terminal buttons are labels from RIPE's directory and their order has no geographic meaning. One user may see different server codes on different networks. The query starts at a volunteer probe and never uses your device's DNS settings.
+
+The normal offline build runs `scripts/replay.py` against the latest validated capture and the reviewed city lookup in `scripts/compare.py`. It projects and simplifies the bundled Natural Earth boundaries and writes two small JSON files. Probes without a known region stay in the explorer. Unrecognized answers never get a guessed city. To extend the lookup, verify codes against RIPE's directories below, edit `CITIES`, run the tests and build, then publish through the normal Pages workflow. The compact `?embed=1#play` view uses the same data and skips the full explorer download.
 
 ## Sources and interpretation
 

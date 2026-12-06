@@ -15,6 +15,7 @@ class BuildTests(unittest.TestCase):
         self.root = Path(self.temporary.name)
         shutil.copytree(ROOT / "web", self.root / "web")
         shutil.copytree(ROOT / "data", self.root / "data")
+        shutil.copytree(ROOT / "config", self.root / "config")
         shutil.copytree(ROOT / "archive", self.root / "archive")
         shutil.copyfile(ROOT / "tool.json", self.root / "tool.json")
         shutil.copyfile(ROOT / "README.md", self.root / "README.md")

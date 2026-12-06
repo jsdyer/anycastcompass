@@ -1,7 +1,7 @@
 {
   "id": "anycastcompass",
   "title": "Anycast Compass",
-  "description": "See which DNS root servers answer Canadian probes. Explore K-root city codes, compare replies from two dates and download RIPE Atlas observations.",
+  "description": "Replay Canadian DNS queries on a map. See which city codes answered the same K-root address, compare dates and download RIPE Atlas observations.",
   "category": "liminal-tools",
   "tags": [
     "DNS",

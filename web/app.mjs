@@ -40,7 +40,7 @@ function metadata(){
 }
 $('query').addEventListener('input',()=>{state.q=$('query').value;page=0;render();});$('previous').addEventListener('click',()=>{page--;render();});$('next').addEventListener('click',()=>{page++;render();});$('snapshot').addEventListener('change',async()=>{state.facets={...(config.defaults||{})};page=0;await reloadSelection();});
 $('export').addEventListener('click',()=>{const u=URL.createObjectURL(new Blob([csv(visible,config.columns)],{type:'text/csv;charset=utf-8'}));const a=link('CSV',u);a.href=u;a.download=config.id+'-filtered.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);});
-try{[current,history]=await Promise.all([loadJSON('./data/current.json'),loadJSON('./data/history.json')]);data=await expand(current);$('archive-count').textContent=history.length+' capture'+(history.length===1?'':'s');$('archive-date').textContent='Archive began '+history[0].captured_at.slice(0,10);for(const h of [...history].reverse()){const o=el('option',`${h.captured_at.replace('T',' ').slice(0,16)} UTC · ${h.count.toLocaleString()} records`);o.value=h.file;$('snapshot').append(o);}for(const h of [...history].reverse().slice(0,16)){const li=el('li');li.append(el('strong',h.captured_at.slice(0,10)),el('span',h.initial?'First captured baseline':`${h.added} added · ${h.changed} changed · ${h.removed} removed`),el('small',`${h.count.toLocaleString()} records`),link('Download capture','./'+h.file));$('history').append(li);}state.facets={...(config.defaults||{})};makeControls();metadata();render();enableCityLinks();}catch(e){$('status').textContent='The saved dataset could not be loaded. Try reloading or open the repository archive.';console.error(e);}
+try{[current,history]=await Promise.all([loadJSON('./data/current.json'),loadJSON('./data/history.json')]);data=await expand(current);$('archive-count').textContent=history.length+' capture'+(history.length===1?'':'s');$('archive-date').textContent='Archive began '+history[0].captured_at.slice(0,10);for(const h of [...history].reverse()){const o=el('option',`${h.captured_at.replace('T',' ').slice(0,16)} UTC · ${h.count.toLocaleString()} records`);o.value=h.file;$('snapshot').append(o);}for(const h of [...history].reverse().slice(0,16)){const li=el('li');li.append(el('strong',h.captured_at.slice(0,10)),el('span',h.initial?'First captured baseline':`${h.added} added · ${h.changed} changed · ${h.removed} removed`),el('small',`${h.count.toLocaleString()} records`),link('Download capture','./'+h.file));$('history').append(li);}state.facets={...(config.defaults||{})};makeControls();metadata();render();enableCityLinks();await openMeasurement();}catch(e){$('status').textContent='The saved dataset could not be loaded. Try reloading or open the repository archive.';console.error(e);}
 
 
 function enableCityLinks() {
@@ -74,4 +74,29 @@ function enableCityLinks() {
     label.replaceChildren(button);
     $('city-help').hidden = false;
   }
+}
+
+
+// Only select exact, published IDs. Never turn arbitrary URL text into a query.
+async function openMeasurement() {
+  const id=new URLSearchParams(location.search).get('record');
+  if (!id) return;
+  const capture=new URLSearchParams(location.search).get('capture');
+  const archived=history.find(h=>h.captured_at===capture);
+  if (archived && capture!==current.captured_at) {
+    $('snapshot').value=archived.file;
+    await reloadSelection();
+    if ($('snapshot').value!==archived.file || data.captured_at!==capture) return;
+  }
+  const row=data.records.find(r=>r.id===id && r.root==='K');
+  if (!row) {
+    $('notices').append(el('p','That measurement was not found in this capture. Choose its date in the snapshot diary.'));
+    return;
+  }
+  state.q=id;
+  $('query').value=id;
+  render();
+  detail(row);
+  $('detail').tabIndex=-1;
+  $('detail').focus();
 }

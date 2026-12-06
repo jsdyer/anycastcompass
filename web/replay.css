@@ -1,0 +1,102 @@
+.hero {padding:1.25rem 1.6rem; margin-bottom:1rem}
+.hero h1 {font-size:clamp(1.7rem,4vw,3rem);margin-bottom:.6rem}
+.hero .eyebrow {display:none}
+.hero .intro {font-size:1rem}
+.hero nav {margin-top:.5rem}
+.hero .receipt {padding:.6rem 1rem}
+.hero .receipt strong {font-size:1.1rem;margin:.2rem 0}
+.embedded,.embedded body {background:#0a1e33}
+.embedded body>:not(main),.embedded main>:not(#play),html:not(.embedded) #open-full {display:none!important}
+.embedded main {max-width:none;padding:0}
+.embedded #play {margin:0;border:0;border-radius:0}
+#play {--amber:#ffce76;--mint:#79f1cf;--dim:#b4c7dc;--edge:#38516c;--panel:#10273f;--pad:clamp(.85rem,2vw,1.5rem);
+ margin:0 0 2rem;border-radius:1rem;border:1px solid #29445c;background:#091e32;color:#f3fbff;overflow:hidden;
+ font:1rem/1.4 system-ui,sans-serif;scroll-margin-top:.3rem}
+#play [hidden]{display:none!important}
+#play a {color:var(--mint)}
+#play a:hover {color:white}
+#play :focus-visible {outline:3px solid white;outline-offset:2px;z-index:4}
+.console-head,.dial-controls,.reading,.dial-links {padding-inline:var(--pad)}
+.console-head {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.7rem;padding-top:var(--pad)}
+#play h2 {font:720 clamp(1.25rem,2.4vw,2rem)/1.15 system-ui;letter-spacing:-.035em;margin:.3rem 0 0}
+.dial-label {display:block;color:var(--dim);font:680 .71rem/1.3 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.12em;margin:0}
+.console-head .dial-label {color:var(--amber)}
+#play .dial-ip {font:700 1.1rem/1.2 ui-monospace,monospace;letter-spacing:.045em;color:var(--mint);padding:.45rem .7rem;border:1px solid #375e68;border-radius:.35rem;text-decoration:none}
+.dial-hint,.dial-note {margin:.55rem var(--pad) .85rem}
+.dial-hint {color:#e0ebf7}
+.switchboard {display:grid;grid-template-columns:minmax(0,1fr) minmax(12rem,30%);border-block:1px solid var(--edge);position:relative;
+ background:radial-gradient(circle,#20415d 1px,transparent 1.3px) 0 0/16px 16px,#0c2136}
+#origin-map {width:min(100%,620px);aspect-ratio:630/430;align-self:center;justify-self:center;position:relative}
+#canada,#wire {position:absolute;width:100%;height:100%;inset:0;pointer-events:none}
+#canada path {fill:#204563;stroke:#527495;stroke-width:1;fill-rule:evenodd}
+#canada path.on {fill:#39627b;stroke:var(--amber);stroke-width:2}
+.map-label {position:absolute;left:3%;top:5%;max-width:34%;text-shadow:0 1px 3px black}
+#wire {overflow:visible;z-index:1}
+#cable {fill:none;stroke:var(--amber);stroke-width:2.4;stroke-dasharray:6 4;filter:drop-shadow(0 1px 2px #081727)}
+#packet {fill:#fff;stroke:#f4ac3d;stroke-width:3;filter:drop-shadow(0 0 6px #ffd079)}
+#packet.back {stroke:#22d4ab;filter:drop-shadow(0 0 6px #54ffbb)}
+#play button {border:1px solid #6486a3;border-radius:.38rem;color:#eff9ff;background:#142f49;padding:.55rem .75rem;line-height:1.3;font-weight:660}
+#play button:hover:enabled {border-color:#fff;background:#254d69}
+#play .pin {position:absolute;transform:translate(-50%,-50%);z-index:2;min-width:2.55rem;min-height:2.45rem;padding:.26rem .43rem;border-radius:1.5rem;
+ color:#fff;font:700 .96rem ui-monospace,monospace;box-shadow:0 2px 6px #071625}
+#play .pin[aria-pressed=true],#play #send {color:#112538;background:var(--amber);border-color:var(--amber)}
+#play .pin[aria-pressed=true] {box-shadow:0 0 0 4px #ffc44b50}
+.terminals {padding:1rem var(--pad) 1rem .7rem;background:#10273fed;display:grid;align-content:center;gap:.55rem}
+#servers {display:grid;gap:.4rem}
+#play .node {text-align:left;display:flex;align-items:center;gap:.5rem;position:relative;z-index:2;min-height:2.5rem}
+.node::before {content:'';display:block;width:.53rem;height:.53rem;background:#6888a7;border-radius:50%;flex:none}
+#play .node[aria-pressed=true] {color:var(--mint);border-color:var(--mint);background:#0b383c}
+.node[aria-pressed=true]::before {background:var(--mint);box-shadow:0 0 9px var(--mint)}
+.reading {display:grid;grid-template-columns:1fr 1.2fr .85fr;gap:.65rem;background:var(--panel);padding-block:.9rem}
+.reading>div {min-width:0;overflow-wrap:anywhere}
+.reading strong {display:block;color:var(--mint);font-size:clamp(1.04rem,2vw,1.45rem);margin:.2rem 0}
+.reading>div:first-child strong {color:var(--amber)}
+.reading small {display:block;font:.86rem/1.4 ui-monospace,monospace}
+.dial-controls {display:flex;flex-wrap:wrap;align-items:end;gap:.7rem;padding-block:1rem .5rem}
+#play .dial-controls label {display:grid;gap:.3rem;flex:1 1 15rem;min-width:0;color:#dbe9f7;font-size:.9rem}
+#play .dial-controls label:last-child {grid-template-columns:auto 1fr;flex-basis:10rem}
+#play select {width:100%;min-width:0;color:white;background:#173451;border:1px solid #6486a3;min-height:44px;padding:.4rem;font-size:1rem}
+#play input[type=range] {grid-column:1/-1;width:100%;min-height:44px;margin:0;accent-color:var(--amber);cursor:pointer}
+.dial-note,.dial-links {color:var(--dim);font-size:.88rem}
+#insight {color:#fff;font-weight:600}
+.dial-links {display:flex;gap:.55rem 1.2rem;flex-wrap:wrap;padding-bottom:var(--pad)}
+@media(max-width:760px){
+ .hero .receipt {display:none}
+ .hero {padding:1rem}
+ .switchboard {grid-template-columns:minmax(0,1fr)}
+ #origin-map {max-width:470px}
+ .terminals {padding:.75rem var(--pad)}
+ #servers {display:flex;flex-wrap:wrap;gap:.4rem}
+ #play .node {font-size:.87rem;padding:.4rem .48rem;min-height:2.15rem}
+ .reading {grid-template-columns:1fr 1fr}
+ .reading>div:last-child {grid-column:1/-1;display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap}
+ .reading small {font-size:.78rem}
+ #play .pin {font-size:.84rem;min-width:2rem;min-height:2rem;padding:.23rem}
+ .map-label {font-size:.61rem}
+ #play .dial-ip {font-size:.95rem}
+ #play .dial-controls button {font-size:.93rem;flex:auto}
+}
+@media(max-width:400px){
+ #play .pin {font-size:.78rem;min-width:1.8rem;min-height:1.8rem;padding:.12rem}
+ .map-label {max-width:27%}
+ .dial-hint {font-size:.91rem}
+}
+@media(prefers-reduced-motion:reduce){#packet{display:none}}
+#canada .available {pointer-events:fill;cursor:pointer}
+#canada .available:hover {stroke:var(--mint);stroke-width:2.4}
+.fine-tune {margin:.55rem var(--pad);border-block:1px solid var(--edge)}
+.fine-tune summary {padding:.6rem 0;cursor:pointer;font-weight:600}
+.fine-tune .dial-controls {padding:.2rem 0 .8rem}
+.embedded #origin-map {max-width:470px}
+.embedded .console-head {padding-top:.75rem}
+.embedded .dial-note {font-size:.8rem;margin-block:.4rem}
+.embedded .dial-links {padding-bottom:.7rem}
+.embedded .reading {padding-block:.55rem}
+.embedded .dial-controls {padding-block:.55rem .1rem}
+.embedded .dial-hint {margin-block:.4rem .6rem}
+@media(max-width:760px){
+ .console-head .dial-label {letter-spacing:.05em}
+ #play .dial-ip {font-size:.84rem;padding:.18rem .4rem}
+ .fine-tune .dial-controls {flex-direction:column;align-items:stretch}
+ #play .fine-tune .dial-controls label {flex:auto}
+}

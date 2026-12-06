@@ -17,3 +17,5 @@ def assemble(root,stage):
 
     from compare import compare_page
     compare_page(root, stage, history, current)
+    from replay import write_replay
+    write_replay(root, stage, current)

@@ -46,6 +46,33 @@ with socketserver.TCPServer(('127.0.0.1',0),Handler) as server:
    assert 'Maracaibo, Venezuela' in row.locator('td').nth(1).inner_text()
   assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'), 'Mobile comparison overflow'
   assert not errors,errors
+  replay=browser.new_page(viewport={'width':320,'height':740},reduced_motion='reduce')
+  replay.on('pageerror',lambda e:errors.append(str(e)))
+  loads=[]
+  replay.on('request',lambda r:loads.append(r.url))
+  replay.goto(f'http://127.0.0.1:{server.server_address[1]}/?embed=1#play')
+  replay.locator('#probe option').first.wait_for(state='attached')
+  assert not any('current.json' in u for u in loads)
+  assert not replay.locator('#explorer').is_visible()
+  assert replay.evaluate('document.documentElement.scrollWidth <= innerWidth')
+  pins=replay.locator('.pin')
+  for pin in pins.all():
+   pin.click()
+   assert pin.get_attribute('aria-pressed')=='true'
+   assert replay.locator('#from-region').inner_text()==pin.get_attribute('title')
+  for city in replay.locator('.node').all():
+   city.click()
+   assert replay.locator('#to-city').inner_text().startswith(city.inner_text())
+   assert replay.locator('#cable').get_attribute('d')
+   assert not replay.locator('#packet').is_visible()
+  replay.locator('.fine-tune summary').click()
+  if replay.locator('#sample').is_enabled():
+   replay.locator('#sample').press('Home')
+   assert replay.locator('#position').inner_text().startswith('1 of')
+  replay.locator('#see-record').click()
+  replay.locator('#detail').wait_for()
+  assert replay.locator('#rows tr').count()==1
+  assert not errors,errors
   browser.close()
  server.shutdown()
 print('Desktop/mobile flows and CSV passed')
