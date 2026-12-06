@@ -57,17 +57,39 @@ with socketserver.TCPServer(('127.0.0.1',0),Handler) as server:
   assert replay.evaluate('document.documentElement.scrollWidth <= innerWidth')
   assert 'anycast' in replay.locator('.dial-explain').inner_text()
   assert 'actual path is unknown' in replay.locator('.dial-key').inner_text()
-  pair=replay.locator('#example-pair button')
-  if pair.count():
-   assert pair.count()==2
-   answers=[]
-   for button in pair.all():
-    button.click()
-    assert button.get_attribute('aria-pressed')=='true'
-    answers.append([replay.locator('#'+key).inner_text() for key in ('from-region','from-network','to-city')])
-   assert answers[0][0]==answers[1][0]
-   assert answers[0][1]!=answers[1][1] and answers[0][2]!=answers[1][2]
-   assert pair.first.get_attribute('aria-pressed')=='false'
+  if replay.locator('#example').is_visible():
+   assert not replay.locator('#map-panel').is_visible()
+   assert replay.locator('.transit b').all_inner_texts()==['193.0.14.129']*2
+   assert replay.locator('.copy').all_inner_texts()==['Which copy?']*2
+   assert len(set(replay.locator('.network').all_inner_texts()))==2
+   play=replay.locator('#play-both')
+   stage=replay.locator('#example-pair')
+   play.click()
+   assert stage.get_attribute('data-step')=='1'
+   assert 'Pause' in play.inner_text()
+   play.click()
+   assert 'Continue' in play.inner_text()
+   assert stage.evaluate("e=>e.style.getPropertyValue('--distance')")=='50%'
+   replay.locator('#next-step').click()
+   assert stage.get_attribute('data-step')=='2'
+   assert all('←' in s for s in replay.locator('.message').all_inner_texts())
+   replay.locator('#next-step').click()
+   cities=replay.locator('.copy').all_inner_texts()
+   assert len(set(cities))==2
+   assert all(city in replay.locator('#stage-title').inner_text() for city in cities)
+   assert 'Replay both' in play.inner_text()
+   assert len(set(replay.locator('#pair-records a').evaluate_all('links=>links.map(a=>a.href)')))==2
+   replay.locator('.duet-steps button').first.click()
+   assert stage.get_attribute('data-step')=='0'
+   options=replay.locator('#compare-region option').all_text_contents()
+   if len(options)>1:
+    other=next(r for r in options if r!=replay.locator('#compare-region').input_value())
+    replay.locator('#compare-region').select_option(other)
+    assert other in replay.locator('#example-story').inner_text()
+    assert replay.locator('#from-region').text_content()==other
+   replay.locator('#map-toggle').click()
+   assert replay.locator('#map-panel').is_visible()
+   assert replay.evaluate('document.documentElement.scrollWidth <= innerWidth')
   pins=replay.locator('.pin')
   for pin in pins.all():
    pin.click()
@@ -78,7 +100,7 @@ with socketserver.TCPServer(('127.0.0.1',0),Handler) as server:
    assert replay.locator('#to-city').inner_text().startswith(city.inner_text())
    assert replay.locator('#cable').get_attribute('d')
    assert not replay.locator('#packet').is_visible()
-  replay.locator('.fine-tune summary').click()
+  replay.locator('#map-panel .fine-tune summary').click()
   if replay.locator('#sample').is_enabled():
    replay.locator('#sample').press('Home')
    assert replay.locator('#position').inner_text().startswith('1 of')

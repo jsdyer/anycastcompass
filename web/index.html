@@ -19,16 +19,48 @@
 </section>
 <section id="play" aria-labelledby="replay-title">
   <div class="console-head">
-    <div><p class="dial-label">K-root · DNS replay · <span id="sample-date"></span></p><h2 id="replay-title">Same address. Which city answers?</h2></div>
-    <a class="dial-ip" href="https://www.iana.org/domains/root/servers" target="_blank" rel="noopener">193.0.14.129</a>
+    <div><p class="dial-label">Recorded DNS tests · <span id="sample-date"></span></p><h2 id="replay-title">Can one address reach two different servers?</h2></div>
   </div>
-  <p class="dial-explain"><strong>K-root</strong> helps computers look up website names. Its servers worldwide share one address, <strong>193.0.14.129</strong>. Your network’s route helps decide which one answers. This is <strong>anycast</strong>.</p>
+  <p class="dial-explain"><strong>K-root</strong> helps computers find websites. For example, it can tell them where to look up a <strong>.ca</strong> name. Copies around the world share <a href="https://www.iana.org/domains/root/servers" target="_blank" rel="noopener">one internet address</a>. That’s called <strong>anycast</strong>.</p>
   <p class="dial-hint" id="dial-hint">Loading recorded replies…</p>
   <div id="dial" hidden>
     <div id="example" hidden>
       <p id="example-story"></p>
-      <div id="example-pair" role="group" aria-label="Replay the two example queries"></div>
+      <div class="duet-controls">
+        <button type="button" id="play-both">▶ Play both tests</button>
+        <button type="button" id="next-step">Next step →</button>
+        <label id="compare-region-label">Try another region <select id="compare-region"></select></label>
+      </div>
+      <div class="duet-steps" role="group" aria-label="Go to a step and pause">
+        <button type="button">1. Ready</button><button type="button">2. Ask</button><button type="button">3. Reply</button><button type="button">4. Result</button>
+      </div>
+      <div class="duet-stage">
+        <template id="lane-template">
+          <div class="lane">
+            <div class="desk">
+              <svg viewBox="0 0 48 40" aria-hidden="true"><rect x="4" y="2" width="40" height="27" rx="4"/><path d="M24 29v8m-10 0h20M11 10l5 4-5 4m10 0h8"/></svg>
+              <div><strong class="device"></strong><small class="network"></small></div>
+            </div>
+            <div class="transit">
+              <span>Sent to</span><b>193.0.14.129</b>
+              <div class="track" aria-hidden="true"><i class="letter"><svg viewBox="0 0 30 22"><rect x="1" y="1" width="28" height="20" rx="3"/><path d="M2 3l13 10L28 3"/></svg></i></div>
+              <span class="message"></span>
+            </div>
+            <div class="rack">
+              <svg viewBox="0 0 48 40" aria-hidden="true"><rect x="3" y="3" width="42" height="15" rx="3"/><rect x="3" y="22" width="42" height="15" rx="3"/><path d="M10 10h1m5 0h1m12 0h9M10 29h1m5 0h1m12 0h9"/></svg>
+              <div><strong class="copy"></strong><small class="timing"></small></div>
+            </div>
+          </div>
+        </template>
+        <div id="example-pair"></div>
+        <div id="narration" role="status" aria-atomic="true"><strong id="stage-title"></strong><p id="stage-text"></p></div>
+      </div>
+      <p class="dial-note">We replay two saved RIPE Atlas tests together in slow motion. Your connection stays out of the test. Device regions are estimates. The replies give city codes and the tests measure time. The lines illustrate the exchange. We can’t see the actual routes or verify physical server locations.</p>
+      <details class="fine-tune" id="pair-evidence"><summary>See both original replies and test times</summary><div id="pair-records"></div></details>
     </div>
+    <button type="button" id="map-toggle" aria-controls="map-panel" aria-expanded="true">Hide the Canada map ↑</button>
+    <div id="map-panel">
+    <h3 class="map-heading">Explore individual tests across Canada</h3>
     <p class="dial-key">Pick a <b>region</b> or a <b>reply city</b>. The dot carries the question out and the reply back. The dashed line links the labels. The actual path is unknown.</p>
     <div class="switchboard">
       <div id="origin-map" role="group" aria-label="Choose a starting province or territory">
@@ -55,6 +87,7 @@
 
     <p class="dial-note">These are saved RIPE Atlas tests. Each probe is a volunteer test device. AS numbers identify networks. The city comes from the name the server returned and cannot confirm its physical location. Times are measured in milliseconds (ms). The animation is slowed down. Your connection is never tested.</p>
     <div class="dial-links"><a id="see-record" href="#explorer">Inspect this measurement</a><a id="open-full" href="./#play" target="_top">Open Anycast Compass ↗</a><a href="https://hosted-dns.ripe.net/nodes/" target="_blank" rel="noopener">RIPE city codes ↗</a></div>
+    </div>
   </div>
 </section>
 <section id="k-root" aria-labelledby="what-k">

@@ -5,12 +5,14 @@ Replay Canadian DNS queries on a map. See which city codes answered the same K-r
 Open https://coolcode.ca/anycastcompass/
 
 <!-- coolcode:guide -->
-Start with the two network buttons when available. Both devices asked the same address which server answered. The city in each reply can differ even within one province. Tap a province or territory to replay a recorded DNS query, or tap an answering city to find a Canadian probe that received its code. K-root is one of 13 DNS root services. Many servers share its address through anycast. For example, ca-van in a K-root reply identifies Vancouver in the operator’s directory. Compare dates to see which probes received different city codes. These samples cannot reveal the packet path or predict which server your own resolver would reach.
+Press Play both tests to follow two envelopes to the same address. The replies can name different cities even when both devices are in one province. Pause, move through the four steps or try another region. Open the Canada map to explore individual tests. Tap a province or territory to replay a recorded DNS query, or tap an answering city to find a Canadian probe that received its code. K-root is one of 13 DNS root services. Many servers share its address through anycast. For example, ca-van in a K-root reply identifies Vancouver in the operator’s directory. Compare dates to see which probes received different city codes. These samples cannot reveal the packet path or predict which server your own resolver would reach.
 <!-- /coolcode:guide -->
 
 ## Playing back a query
 
 [Replay a query](https://coolcode.ca/anycastcompass/#play) to the [K-root IPv4 address](https://www.iana.org/domains/root/servers). Tap a region again to cycle through probes and reported codes. The network selector and time slider expose each saved query, including missing TXT answers. **Inspect this measurement** opens the matching record and uses its archived capture after the daily update. The explorer below still covers all 13 roots.
+
+The four steps show the devices, outgoing questions, returning city codes and measured round trips. Playback groups independent tests for illustration. The envelopes take the same time on screen, regardless of the measured times. Each step can be selected directly. Reduced motion keeps the envelopes stationary during each step. Expand the evidence below the comparison for exact times and links to the individual records. The compact embed starts with the Canada map collapsed when a comparison is available.
 
 The opening comparison uses two devices on different networks in one estimated region, with different known city codes. It prefers one Canadian and one international code, then the closest observation times. The example updates with each capture and disappears when no pair qualifies. It shows what those two devices observed. It does not rank providers.
 

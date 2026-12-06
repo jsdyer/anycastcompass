@@ -1,4 +1,5 @@
-import {choices,next,nextCity,comparison} from './replay-model.mjs';
+import {duet,recordLink} from './duet.mjs';
+import {choices,next,nextCity} from './replay-model.mjs';
 const $ = id => document.getElementById(id);
 const put = (id,text) => { $(id).textContent=text; };
 const button = text => {
@@ -63,25 +64,9 @@ function setup(data,regions) {
   const probes=data.probes,model=choices(probes);
   if (!model.first) throw new Error('No regional samples');
   const city=code=>data.cities[code].split(',')[0];
-  const pair=comparison(probes);
-  if (pair) {
-    const [a,b]=pair;
-    put('example-story',`Two test devices in ${a.probe.region} sent the same question to that address. Which server answered? Try both networks.`);
-    for (const [i,row] of pair.entries()) {
-      const node=button(`Network ${i+1}`);
-      const answer=document.createElement('span');
-      answer.textContent=city(row.sample.code)+(Number.isFinite(row.sample.ms)?' · '+Number(row.sample.ms.toFixed(2))+' ms':'');
-      node.append(answer);
-      node.onclick=()=>show(row);
-      $('example-pair').append(node);
-    }
-    $('example').hidden=false;
-  }
   function show(row,play=true) {
     selected=row;
     const {probe,sample,index}=row;
-    for (const [i,node] of Array.from($('example-pair').children).entries())
-      node.setAttribute('aria-pressed',String(pair[i].sample.id===sample.id));
     for(const [name,pin] of pins) {
       pin.setAttribute('aria-pressed',String(name===probe.region));
       areas.get(name).classList.toggle('on',name===probe.region);
@@ -107,11 +92,7 @@ function setup(data,regions) {
       : sample.name ? 'The reply has no single city code we can identify.' : 'This test recorded no server name, so we cannot draw a connection.';
     const spread=cities.size>1 ? ` Across the hour, ${n} test device${n===1?'':'s'} in this region saw ${cities.size} different city codes at that same address.` : '';
     put('insight',explanation+spread+(peers.length>1?' Tap '+regions[probe.region].short+' again for another example.':''));
-    const url=new URL('./',location.href);
-    url.searchParams.set('record',sample.id);
-    url.searchParams.set('capture',data.captured);
-    url.hash='explorer';
-    $('see-record').href=url;
+    $('see-record').href=recordLink(sample,data.captured);
     $('see-record').target='_top';
     $('send').disabled=!sample.code;
     $('different').disabled=!model.cities.length || (model.cities.length===1 && Boolean(sample.code));
@@ -157,9 +138,21 @@ function setup(data,regions) {
   $('different').onclick=()=>show(nextCity(model,selected));
   put('sample-date',data.start.slice(0,10)+' · '+data.start.slice(11,16)+'–'+data.end.slice(11,16)+' UTC');
   $('dial-hint').hidden=true;
-  if (document.documentElement.classList.contains('embedded')) document.querySelector('.fine-tune').open=false;
+  if (document.documentElement.classList.contains('embedded')) document.querySelector('#map-panel .fine-tune').open=false;
   $('dial').hidden=false;
-  show(pair?.[0] || model.first,false);
+  const first=duet(data,row=>show(row,false));
+  const toggle=$('map-toggle'),panel=$('map-panel');
+  function openMap(open) {
+    panel.hidden=!open;
+    toggle.setAttribute('aria-expanded',String(open));
+    toggle.textContent=open?'Hide the Canada map ↑':'Explore the Canada map ↓';
+    if (open && selected) draw();
+  }
+  toggle.hidden=!first;
+  toggle.onclick=()=>openMap(panel.hidden);
+  openMap(!first || !document.documentElement.classList.contains('embedded'));
+  if (!first) put('replay-title','Which K-root copy answered?');
+  show(first || model.first,false);
   new ResizeObserver(draw).observe(board);
   document.fonts.ready.then(draw);
 }
