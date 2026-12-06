@@ -98,6 +98,8 @@ with socketserver.TCPServer(('127.0.0.1',0),Handler) as server:
   for city in replay.locator('.node').all():
    city.click()
    assert replay.locator('#to-city').inner_text().startswith(city.inner_text())
+   assert replay.inner_text('#map-address strong')=='193.0.14.129'
+   assert replay.inner_text('#reply-city')==replay.inner_text('#to-city')
    assert replay.locator('#cable').get_attribute('d')
    assert not replay.locator('#packet').is_visible()
   replay.locator('#map-panel .fine-tune summary').click()
@@ -114,9 +116,31 @@ with socketserver.TCPServer(('127.0.0.1',0),Handler) as server:
   assert replay.locator('.history-choice span').all_text_contents()==['15 of 15']*2
   assert 'Miami' in replay.inner_text('#map-result')
   assert '65.29 ms' in replay.inner_text('#one-time')
+  assert '13685' in replay.inner_text('#map-origin')
+  assert 'Miami' in replay.inner_text('#reply-city')
+  address=replay.locator('#map-address')
+  assert address.is_visible() and '193.0.14.129' in address.inner_text()
+  initial=address.evaluate('e=>[e.offsetLeft,e.offsetTop]')
   replay.locator('.history-choice').last.click()
   assert 'Amsterdam' in replay.inner_text('#map-result')
   assert '96.6 ms' in replay.inner_text('#one-time')
+  assert '12093' in replay.inner_text('#map-origin')
+  assert 'Amsterdam' in replay.inner_text('#reply-city')
+  assert '193.0.14.129' in address.inner_text()
+  assert address.evaluate('e=>[e.offsetLeft,e.offsetTop]')==initial
+  # The line meets the printed address on both sides, including after resizing.
+  for width in (1200,320):
+   replay.set_viewport_size({'width':width,'height':740})
+   replay.wait_for_function('''() => {
+     const tag=document.querySelector('#map-address').getBoundingClientRect();
+     const wire=document.querySelector('#wire').getBoundingClientRect();
+     const path=document.querySelector('#cable').getAttribute('d');
+     const [a,b]=path.split(' M');
+     const [x,y]=a.split(' ').pop().split(',').map(Number);
+     const [u,v]=b.split(' V')[0].split(',').map(Number);
+     return Math.abs(x+wire.left-tag.left-tag.width/2)<1 && x===u &&
+       Math.abs(y+wire.top-tag.top)<1 && Math.abs(v+wire.top-tag.bottom)<1;
+   }''')
   assert replay.locator('.test-strip i.chosen').count()==1
   replay.locator('.pin[title=Ontario]').click()
   replay.click('#all-devices')

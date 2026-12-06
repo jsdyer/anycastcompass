@@ -25,20 +25,18 @@ const board=document.querySelector('.switchboard'),wire=$('cable'),packet=$('pac
 let selected,frame,phase=0;
 
 function draw() {
-  const a=pins.get(selected.probe.region),b=nodes.get(selected.sample.code);
-  if (!a || !b) {
-    wire.removeAttribute('d');
-    packet.setAttribute('visibility','hidden');
-    return;
-  }
-  const bounds=board.getBoundingClientRect(),start=a.getBoundingClientRect(),end=b.getBoundingClientRect();
-  const x=start.left+start.width/2-bounds.left,y=start.top+start.height/2-bounds.top;
-  const stacked=end.top>=$('origin-map').getBoundingClientRect().bottom;
-  const tx=(stacked ? end.left+end.width/2 : end.left)-bounds.left;
-  const ty=(stacked ? end.top : end.top+end.height/2)-bounds.top;
-  const bend=Math.min(95,Math.hypot(tx-x,ty-y)*.28);
-  const cx=(x+tx)/2+(stacked ? bend : 0),cy=(y+ty)/2-(stacked ? 0 : bend);
-  wire.setAttribute('d',`M${x},${y} Q${cx},${cy} ${tx},${ty}`);
+  if (!selected || !board.offsetWidth) return;
+  const pin=pins.get(selected.probe.region).getBoundingClientRect();
+  const tag=$('map-address').getBoundingClientRect();
+  const reply=$('map-reply').getBoundingClientRect();
+  const bounds=board.getBoundingClientRect();
+  const x=pin.left+pin.width/2-bounds.left,y=pin.top+pin.height/2-bounds.top;
+  const mid=tag.left+tag.width/2-bounds.left;
+  const top=tag.top-bounds.top,bottom=tag.bottom-bounds.top;
+  // Break the line at the printed address so the moving dot skips the text.
+  const inbound=`M${x},${y} C${x},${y+(top-y)*.55} ${mid},${top-40} ${mid},${top}`;
+  const outbound=selected.sample.code?` M${mid},${bottom} V${reply.top-bounds.top}`:'';
+  wire.setAttribute('d',inbound+outbound);
 }
 function animate() {
   cancelAnimationFrame(frame);
@@ -86,6 +84,9 @@ function setup(data,regions) {
     $('sample').disabled=probe.samples.length===1;
     $('sample').setAttribute('aria-valuetext',sample.time.slice(11,19)+' UTC');
     put('position',(index+1)+' of '+probe.samples.length);
+    put('map-origin',probe.region+' · Device '+probe.id);
+    put('reply-city',sample.code ? data.cities[sample.code] : sample.name ? 'City unknown' : 'No server name recorded');
+    $('map-reply').classList.toggle('unmapped',!sample.code);
     put('from-region',probe.region);
     put('from-network','Probe '+probe.id+' · AS'+probe.asn);
     put('to-city',sample.code ? data.cities[sample.code] : sample.name ? 'Unmapped reply' : 'No city code');
@@ -138,7 +139,8 @@ function setup(data,regions) {
     show({probe,index,sample:probe.samples[index]});
   };
   $('send').onclick=()=>{
-    if(board.getBoundingClientRect().top<0)board.scrollIntoView({block:'start'});
+    // Keep the address and the answering city in view on shorter screens.
+    if($('origin-map').getBoundingClientRect().top<0)$('map-address').scrollIntoView({block:'center'});
     animate();
   };
   put('sample-date',data.start.slice(0,10)+' · '+data.start.slice(11,16)+'–'+data.end.slice(11,16)+' UTC');

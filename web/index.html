@@ -60,26 +60,34 @@
     </div>
     <button type="button" id="map-toggle" aria-controls="map-panel" aria-expanded="true">Hide the Canada map ↑</button>
     <div id="map-panel">
-    <h3 class="map-heading">Did the same city answer every time?</h3>
-    <p class="dial-key">Was that reply a one-off? Pick a <b>province or territory</b> and compare a whole hour of tests. The network routes each question to a copy of K-root. You learn which one answered from the city code in its reply.</p>
+    <h3 class="map-heading">Same IP address. Did the same city answer every time?</h3>
+    <p class="dial-key">Pick a <b>province or territory</b>. Watch what stays fixed as you switch devices. Every question goes to <strong>193.0.14.129</strong>. Internet routing determines which K-root server receives it.</p>
     <p id="lesson-link" class="dial-note"><a href="?example=manitoba#map-panel" target="_top">Try the Manitoba example · Miami and Amsterdam</a></p>
     <p class="map-hour dial-note" id="map-hour"></p>
     <div class="hour-board">
     <div class="map-side">
     <div class="switchboard">
+      <span class="dial-label map-label">1 / Asked from <strong id="map-origin"></strong></span>
       <div id="origin-map" role="group" aria-label="Choose a starting province or territory">
         <svg id="canada" viewBox="0 0 630 430" aria-hidden="true"></svg>
-        <span class="dial-label map-label">1 / Asked from</span>
       </div>
-      <div class="terminals"><span class="dial-label">2 / Find a saved reply by city</span><div id="servers" role="group" aria-label="Replay a reply from this city code"></div></div>
+      <div class="address-tag" id="map-address">
+        <span class="dial-label">2 / Same IP in every test</span>
+        <strong>193.0.14.129</strong>
+      </div>
+      <div class="reply-tag" id="map-reply">
+        <span class="dial-label">3 / City from the reply code</span>
+        <strong id="reply-city"></strong>
+      </div>
+      <div class="map-playback">
+        <button type="button" id="send">▶ Replay this test</button>
+        <span id="flight" aria-hidden="true"></span>
+      </div>
+      <div class="terminals"><span class="dial-label">Find a saved test by reply city</span><div id="servers" role="group" aria-label="Replay a reply from this city code"></div></div>
       <svg id="wire" aria-hidden="true"><path id="cable"></path><circle id="packet" r="6" visibility="hidden"/></svg>
     </div>
     <p class="dial-key"><strong id="map-result"></strong> <a href="#region-title">Compare the whole hour ↓</a></p>
-    <div class="map-playback">
-      <button type="button" id="send">▶ Replay this test</button>
-      <span id="flight" aria-hidden="true"></span>
-    </div>
-    <p class="dial-key">The dot replays one question and its reply in slow motion. The dashed line connects two labels. The actual path is unknown.</p>
+    <p class="dial-key">The dot replays one question and its reply in slow motion. The dashed line links the device, the address it asked and the city code in the answer. The actual path is unknown.</p>
     </div>
     <section class="region-report" aria-labelledby="region-title">
       <h4 id="region-title"></h4>
