@@ -7,6 +7,7 @@ Open https://coolcode.ca/anycastcompass/
 <!-- coolcode:guide -->
 Press Play both tests to follow two envelopes to the same address. The replies can name different cities even when both devices are in one province. Pause, move through the four steps or try another region. On the Canada map, switch devices and follow the dashed line. The address stays fixed at 193.0.14.129 even when a different city answers. A dashed region button opens a coverage note when no test was recorded there. Read across each row to see whether the same city answered that device all hour. Compare rows to see whether another device got a different city. Select a result to see the server name and round-trip time. K-root is one of 13 DNS root services. Many servers share its address through anycast. For example, ca-van in a K-root reply identifies Vancouver in the operator’s directory. Compare dates to see which probes received different city codes. These samples cannot reveal the packet path or predict which server your own resolver would reach.
 Try hosting a K-root copy, changing the route and using cached directions. Compare the host’s own expenses with RIPE NCC’s separate DNS budget. Open IX Ledger from the K-root explanation or hosting example to compare Canadian exchange listings for AS25152. A probe’s reply identifies its answering server.
+[Public DNS from Halifax and Vancouver](https://coolcode.ca/anycastcompass/resolvers/) — How quickly did the same probes hear back from two resolvers? Compare replies and usable answers separately. A resolver can refuse a query very quickly.
 <!-- /coolcode:guide -->
 
 ## Hosting costs
@@ -75,3 +76,5 @@ Public GitHub repositories can have scheduled workflows disabled after 60 days o
 
 This is an interim mitigation, not a scheduling guarantee: GitHub does not document active-workflow renewal as a permanent exemption, and scheduled runs can be delayed or dropped. A scheduler on our own Linux server is the planned independent trigger. The guard does not collect data, create dummy commits, or change source/check timestamps; successful collection and published data freshness still need monitoring.
 <!-- /schedule-reliability -->
+
+The public resolver comparison is a dated study. Run python scripts/resolver_pairs.py to fetch the five RIPE Atlas series for the fixed probe groups. Approximate centres (lon, lat) were (−63.575, 44.648) and (−123.121, 49.282). The compact JSON rows contain city, public probe ID, zero-based UTC day from 1 December 2026 and measurement ID mapped to Unix seconds and [milliseconds, RCODE, answered] or null. Never infer a serving city from RTT.
