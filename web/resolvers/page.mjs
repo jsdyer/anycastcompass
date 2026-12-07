@@ -16,6 +16,8 @@ function show(rows){
   const section=el('section','');
   section.append(el('h2',city),el('p',probes+' probes · '+n+' paired probe-days · '+excluded+' with only one measurement'+(n?' · median separation '+Math.round(gap/60)+' min':'')));
   if(n){
+   if(!good) section.append(el('p','No pair returned answers on both sides. The reply times below include errors, so this sample cannot tell you which returned an answer faster.'));
+   if($('family').value==='rd') section.append(el('p','Requesting recursion asks the resolver to look up an answer if necessary. These tests took place at different times, so cache contents and routes could also differ.'));
    const group=el('div','');group.className='grid';
    for(const [i,s] of stats.entries()){
     const card=el('article',''),meter=el('meter','');

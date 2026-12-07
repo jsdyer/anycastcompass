@@ -10,3 +10,12 @@ test('same probe and UTC day, with refusals and missing replies visible',()=>{
  assert.equal(pairs(rows,'H','0','a','b').gap,2);
  assert.equal(pairs(rows,'V','all','a','b').stats[1].answerTime,1);
 });
+
+import {readFileSync} from 'node:fs';
+test('the Halifax example matches the six-day sample and does not rank refusals',()=>{
+ const rows=JSON.parse(readFileSync(new URL('../web/resolvers/observations.json',import.meta.url)));
+ const control=pairs(rows,'Halifax','all',44040749,44137248);
+ assert.deepEqual([control.probes,control.n,...control.stats.map(x=>x.answers)],[3,18,0,18]);
+ assert.equal(pairs(rows,'Vancouver','all',43869257,44040749).good,0);
+ assert.equal(pairs(rows,'Halifax','all',156155996,156156173).n,0);
+});
