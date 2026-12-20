@@ -2,21 +2,53 @@
 <meta property="og:title" content="Anycast Compass · Which DNS root server answered?">
 <meta property="og:description" content="{{DESCRIPTION}}">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://coolcode.ca/anycastcompass/"><link rel="stylesheet" href="./style.css"><link rel="alternate" type="application/rss+xml" href="./feed.xml" title="Snapshot diary"><link rel="stylesheet" href="./replay.css"><link rel="icon" href="./compass.svg" type="image/svg+xml">
+<meta property="og:url" content="https://coolcode.ca/anycastcompass/"><link rel="stylesheet" href="./style.css"><link rel="alternate" type="application/rss+xml" href="./feed.xml" title="Snapshot diary"><link rel="stylesheet" href="./replay.css"><link rel="stylesheet" href="./bearings.css?v=1"><link rel="icon" href="./compass.svg" type="image/svg+xml">
 <script>if(new URLSearchParams(location.search).get('embed')==='1') document.documentElement.classList.add('embedded')</script>
 <script type="module" src="./replay.mjs"></script><script type="module">if(!document.documentElement.classList.contains('embedded')) import('./app.mjs')</script>{{VISIT_COUNTER}}<link rel="canonical" href="https://coolcode.ca/anycastcompass/">
 </head>
 <body data-tool-id="{{TOOL_ID}}"><a class="skip" href="#explorer">Skip to explorer</a><header><a class="brand" href="https://coolcode.ca/">CoolCode<span>.ca</span></a><nav><a href="#method">Sources &amp; method</a><a href="{{SOURCE_URL}}">Source code</a></nav></header>
 <main>
-<section class="hero">
-  <div>
-    <p class="eyebrow" id="eyebrow">DNS ROOTS / CANADIAN MEASUREMENT PROBES</p>
-    <h1><span class="bearing" aria-hidden="true"></span>{{TITLE}}</h1>
-<p><a href="./resolvers/">Public DNS from Halifax and Vancouver</a></p>
-    <p class="intro" id="intro">When you visit a website, the Domain Name System (DNS) helps your device find its address. A root server can point the search in the right direction. Which server does a Canadian network reach?</p>
-    <nav aria-label="Explore Anycast Compass"><a href="#play">Replay a DNS query</a><a href="#k-root">What is K-root?</a><a href="./hosting-k-root/">Who pays for K-root?</a><a href="#explorer">Explore all replies</a><a href="./compare/">Compare dates</a></nav>
-  </div>
-  <aside class="receipt"><span>OBSERVATION DIARY</span><strong id="archive-count">—</strong><p id="archive-date">Preparing the record</p><a href="./data/history.json">Download archive index</a></aside>
+<section class="bearings" aria-labelledby="bearing-title">
+  <svg viewBox="-100 -100 200 200" aria-hidden="true" class="instrument" fill="none" stroke="currentColor">
+    <defs>
+      <path id="graduation" d="M0 -86v10 M7.4 -84.7l-.5 5 M14.8 -83.7l-.9 5" />
+      <g id="quadrant">
+        <use href="#graduation"/><use href="#graduation" transform="rotate(15)"/>
+        <use href="#graduation" transform="rotate(30)"/><use href="#graduation" transform="rotate(45)"/>
+        <use href="#graduation" transform="rotate(60)"/><use href="#graduation" transform="rotate(75)"/>
+      </g>
+    </defs>
+    <circle r="97" fill="#0c2039" stroke="#527597"/><circle r="90" stroke-width="2"/>
+    <use href="#quadrant"/><use href="#quadrant" transform="rotate(90)"/>
+    <use href="#quadrant" transform="rotate(180)"/><use href="#quadrant" transform="rotate(270)"/>
+    <g stroke="#5384a6">
+      <circle r="50"/><circle r="30" stroke-dasharray="2 4"/>
+      <path d="M-52 0H52M0 -52V52M-47 47L47 -47M-47 -47L47 47"/>
+    </g>
+    <g fill="#d4e9ff" text-anchor="middle" font-size="16" font-weight="750" stroke="none">
+      <text y="-57" fill="#ffce76">N</text><text x="-64" y="6">W</text>
+      <text x="64" y="6">E</text><text y="69">S</text>
+    </g>
+    <g class="needle" stroke="none">
+      <path d="M0 -76L14 0H-14Z" fill="#ffce76"/><path d="M0 -76L14 0H0Z" fill="#e69139"/>
+      <path d="M0 76L-14 0H14Z" fill="#83f5dc"/><path d="M0 76L14 0H0Z" fill="#279ba2"/>
+      <circle r="10" fill="#0c2039" stroke="#e9f4ff" stroke-width="2"/><circle r="4" fill="#ffce76"/>
+    </g>
+  </svg>
+  <p class="eyebrow" id="eyebrow">DNS ROOTS / CANADIAN MEASUREMENT PROBES</p>
+  <h1 id="bearing-title">{{TITLE}}</h1>
+  <p class="intro" id="intro">Two Canadian networks send the same DNS query to one IP address. Watch which copy of K-root answers each one.</p>
+  <nav aria-label="Explore Anycast Compass" class="jump">
+    <a href="#play">Replay a DNS query</a>
+    <a href="#explorer">Explore all replies</a>
+    <a href="./compare/">Compare dates</a>
+  </nav>
+  <nav class="reading" aria-label="DNS guides">
+    <a href="#k-root">What is K-root?</a>
+    <a href="./hosting-k-root/">Who pays for K-root?</a>
+    <a href="./resolvers/">Public DNS from Halifax and Vancouver</a>
+    <a href="#diary"><span id="archive-count">Snapshot diary</span> ↓</a>
+  </nav>
 </section>
 <section id="play" aria-labelledby="replay-title">
   <div class="console-head">
@@ -149,6 +181,7 @@
 <section id="explorer"><div class="section-head"><div><p class="eyebrow">EXPLORE THE EVIDENCE</p><h2 id="explorer-title">Explore replies from all 13 DNS roots</h2></div><div class="actions"><button id="clear" disabled>Clear filters</button><button id="export" disabled>Download filtered CSV</button></div></div>
 <div class="controls"><label>Search the saved records<input id="query" type="search" placeholder="Search names, dates or keywords" autocomplete="off"></label><label>Snapshot<select id="snapshot"><option value="current">Latest capture</option></select></label><div id="facets" class="facets"></div><div id="extra-controls" class="facets"></div></div>
 <p>Each row is one measurement. ASN identifies the probe’s network. RTT is the round-trip time in milliseconds. Select a reply for the source record.</p><p id="results" tabindex="-1" aria-live="polite"></p><div id="analysis" class="analysis"></div><div class="table-wrap"><table><caption id="table-caption">Source records</caption><thead id="head"></thead><tbody id="rows"></tbody></table></div><p id="empty" hidden>No records match these filters. Clear the search or change a filter.</p><div class="pager"><button id="previous">Previous page</button><span id="page"></span><button id="next">Next page</button></div><section id="detail" class="detail" hidden aria-label="Selected source record"></section></section>
-<section class="history"><p class="eyebrow">THE RECORD OVER TIME</p><h2>Snapshot diary</h2><p>These are changes between our captures. A first capture establishes a baseline; it does not date the underlying events.</p><ol id="history"></ol><a href="./feed.xml">Subscribe to the change feed</a><div id="changes"></div></section>
+<section class="history" id="diary"><p class="eyebrow">THE RECORD OVER TIME</p><h2>Snapshot diary</h2>
+<p><span id="archive-date">Preparing the record</span> · <a href="./data/history.json">Download archive index</a></p><p>These are changes between our captures. A first capture establishes a baseline; it does not date the underlying events.</p><ol id="history"></ol><a href="./feed.xml">Subscribe to the change feed</a><div id="changes"></div></section>
 <section id="method" class="method"><div><p class="eyebrow">READ THE METHOD</p><h2 id="method-title">What the evidence can tell you.</h2><div id="explanation"></div></div><aside><h3>Sources &amp; collection</h3><ul id="sources"></ul><p id="cadence"></p><p>The replay uses the latest capture only. Probes without an estimated region stay in the explorer. The map uses Natural Earth province boundaries. City labels come from the same reviewed lookup as the comparison. A label cannot verify the physical location of a machine. Filters and exports run in your browser. No search terms are sent to the source websites. CoolCode records aggregate page opens without filter values.</p><a href="./data/current.json">Download current dataset</a></aside></section><section class="related"><h2>Keep investigating</h2><div id="related"></div></section></main>
 <footer><span>By Jeffrey Dyer · <a href="https://coolcode.ca/about/#our-commitments">How CoolCode works</a></span>{{ISSUE_LINK}}<a href="{{SOURCE_URL}}">Repository &amp; setup</a></footer></body></html>

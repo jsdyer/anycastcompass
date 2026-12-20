@@ -1,0 +1,62 @@
+/* Landing page instrument. Keep all three routes usable with CSS and JS disabled. */
+.bearings {
+  --dial: clamp(8rem, 14vw, 12.25rem);
+  --space: clamp(1rem, 2vw, 1.65rem);
+  display:grid;
+  grid-template-columns:var(--dial) minmax(0,1fr);
+  column-gap:var(--space);
+  align-items:center;
+  margin:0 0 .85rem;
+  padding:var(--space) var(--space) 0;
+  border-radius:1rem;
+  background:
+    linear-gradient(90deg, #17386100, #122e50 50%),
+    repeating-linear-gradient(90deg, #79bad211 0 1px, transparent 1px 30px),
+    repeating-linear-gradient(#79bad211 0 1px, transparent 1px 30px),
+    #14385b;
+  color:#f9fbff;
+}
+.instrument {grid-row:1 / 5; grid-column:1; width:100%; color:#94bdd6}
+.needle {transform:rotate(33deg)}
+.bearings:has(.jump a:nth-child(2):is(:hover,:focus-visible)) .needle {transform:rotate(93deg)}
+.bearings:has(.jump a:nth-child(3):is(:hover,:focus-visible)) .needle {transform:rotate(142deg)}
+@media (prefers-reduced-motion:no-preference) {
+  .needle {transition:transform .35s ease-out}
+}
+.bearings .eyebrow {color:#8aefdc; font:700 .75rem/1.45 ui-monospace,monospace; letter-spacing:.09em; margin:0}
+.bearings h1 {margin:.35rem 0 .5rem; font:750 clamp(2.15rem,3.6vw,3.4rem)/1.06 system-ui; letter-spacing:-.055em}
+.bearings .intro {max-width:56ch; font-size:1rem; line-height:1.48; color:#dceafa}
+.bearings nav {display:flex; flex-wrap:wrap; gap:.35rem 1.2rem; align-items:center; line-height:1.35}
+.bearings a {color:inherit; padding:.5rem 0; text-decoration:underline; text-decoration-color:#89a6c1}
+.bearings a:is(:hover,:focus-visible) {color:#ffce76; text-decoration-color:currentColor}
+.bearings .jump {margin-top:.9rem; font-weight:700; grid-column:2; grid-row:4}
+.jump a:first-child {padding:.65rem .9rem; border-radius:.35rem; background:#ffce76; color:#0a2239; text-decoration:none}
+.jump a:first-child:is(:hover,:focus-visible) {background:#ffe1a7}
+.bearings .reading {grid-column:1 / -1; border-top:1px solid #527597; margin-top:var(--space); padding:.45rem 0; color:#d7e7f6}
+.reading a:last-child {margin-inline-start:auto; color:#8aefdc; font-weight:650}
+.bearings cc-notice {grid-column:1 / -1; min-width:0}
+#diary {scroll-margin-block-start:1rem}
+@media (min-width:68rem) {
+  .bearings:has(cc-notice:not([hidden])) {grid-template-columns:var(--dial) minmax(0,1fr) minmax(20rem,30%)}
+  .bearings cc-notice {grid-column:3; grid-row:1 / 5}
+}
+@media (max-width:67.99rem) {
+  .bearings cc-notice {margin-top:.8rem}
+}
+@media (max-width:49rem) {
+  .bearings {--dial:clamp(3.25rem,11vw,5rem); column-gap:.75rem}
+  .instrument {grid-row:1}
+  .bearings h1 {font-size:clamp(1.45rem,5.8vw,2.35rem); margin:0; align-self:center}
+  .bearings .eyebrow {display:none}
+  .bearings .intro {grid-column:1 / -1; grid-row:2; margin-top:.65rem; max-width:none}
+  .bearings .jump {grid-column:1 / -1; grid-row:3}
+  .bearings nav {gap:.2rem 1rem}
+  .reading a:last-child {margin-inline-start:0}
+}
+@media (max-width:32rem) {
+  .bearings {--space:.875rem}
+  .bearings .jump, .bearings .reading {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.15rem .6rem}
+  .jump a:first-child,.reading a:nth-child(3) {grid-column:1 / -1}
+  .jump a:first-child {text-align:center}
+  .reading a:nth-child(3) {grid-row:2}
+}

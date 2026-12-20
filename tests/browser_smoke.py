@@ -1,5 +1,6 @@
 from pathlib import Path
 import json
+import os
 import contextlib,http.server,socketserver,threading
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
@@ -30,8 +31,12 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 with socketserver.TCPServer(('127.0.0.1',0),Handler) as server:
  threading.Thread(target=server.serve_forever,daemon=True).start()
  with sync_playwright() as p:
-  browser=p.chromium.launch();page=browser.new_page(viewport={'width':1280,'height':900});errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
+  browser=p.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH") or None);page=browser.new_page(viewport={'width':1280,'height':900});errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
   page.goto(f'http://127.0.0.1:{server.server_address[1]}/');page.locator('#rows tr').first.wait_for(timeout=60000)
+  assert page.locator('#archive-count').inner_text().endswith(('capture','captures'))
+  for target in ('play','explorer','diary'):
+   page.locator(f'.bearings a[href="#{target}"]').click()
+   assert page.url.endswith('#'+target) and page.locator('#'+target).is_visible()
   assert 'one of 13 root services' in page.locator('#k-root').inner_text()
   assert page.locator('#k-root a').first.get_attribute('href') == 'https://www.ripe.net/analyse/dns/k-root/'
   page.locator('#query').fill('zzzz_no_such_record_5938');assert page.locator('#rows tr').count()==0;assert page.locator('#empty').is_visible()
