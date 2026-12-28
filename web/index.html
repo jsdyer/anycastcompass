@@ -2,9 +2,9 @@
 <meta property="og:title" content="Anycast Compass · Which DNS root server answered?">
 <meta property="og:description" content="{{DESCRIPTION}}">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://coolcode.ca/anycastcompass/"><link rel="stylesheet" href="./style.css"><link rel="alternate" type="application/rss+xml" href="./feed.xml" title="Snapshot diary"><link rel="stylesheet" href="./replay.css"><link rel="stylesheet" href="./bearings.css?v=1"><link rel="icon" href="./compass.svg" type="image/svg+xml">
+<meta property="og:url" content="https://coolcode.ca/anycastcompass/"><link rel="stylesheet" href="./style.css"><link rel="alternate" type="application/rss+xml" href="./feed.xml" title="Snapshot diary"><link rel="stylesheet" href="./replay.css"><link rel="stylesheet" href="./bearings.css?v=28"><link rel="icon" href="./compass.svg" type="image/svg+xml">
 <script>if(new URLSearchParams(location.search).get('embed')==='1') document.documentElement.classList.add('embedded')</script>
-<script type="module" src="./replay.mjs"></script><script type="module">if(!document.documentElement.classList.contains('embedded')) import('./app.mjs')</script>{{VISIT_COUNTER}}<link rel="canonical" href="https://coolcode.ca/anycastcompass/">
+<script type="module" src="./replay.mjs?v=28"></script><script type="module">if(!document.documentElement.classList.contains('embedded')) import('./app.mjs?v=28')</script>{{VISIT_COUNTER}}<link rel="canonical" href="https://coolcode.ca/anycastcompass/">
 </head>
 <body data-tool-id="{{TOOL_ID}}"><a class="skip" href="#explorer">Skip to explorer</a><header><a class="brand" href="https://coolcode.ca/">CoolCode<span>.ca</span></a><nav><a href="#method">Sources &amp; method</a><a href="{{SOURCE_URL}}">Source code</a></nav></header>
 <main>
@@ -37,24 +37,17 @@
   </svg>
   <p class="eyebrow" id="eyebrow">DNS ROOTS / CANADIAN MEASUREMENT PROBES</p>
   <h1 id="bearing-title">{{TITLE}}</h1>
-  <p class="intro" id="intro">Two Canadian networks send the same DNS query to one IP address. Watch which copy of K-root answers each one.</p>
   <nav aria-label="Explore Anycast Compass" class="jump">
-    <a href="#play">Replay a DNS query</a>
-    <a href="#explorer">Explore all replies</a>
+    <a href="#play">Replay</a>
+    <a href="#explorer">All replies</a>
     <a href="./compare/">Compare dates</a>
-  </nav>
-  <nav class="reading" aria-label="DNS guides">
-    <a href="#k-root">What is K-root?</a>
-    <a href="./hosting-k-root/">Who pays for K-root?</a>
-    <a href="./resolvers/">Public DNS from Halifax and Vancouver</a>
     <a href="#diary"><span id="archive-count">Snapshot diary</span> ↓</a>
   </nav>
 </section>
 <section id="play" aria-labelledby="replay-title">
   <div class="console-head">
-    <div><p class="dial-label">Recorded DNS tests · <span id="sample-date"></span></p><h2 id="replay-title">Can one address reach two different servers?</h2></div>
+    <div><p class="dial-label">Recorded DNS tests · <span id="sample-date"></span></p><h2 id="replay-title">One address. Which city answered?</h2></div>
   </div>
-  <p class="dial-explain"><strong>K-root</strong> helps computers find websites. For example, it can tell them where to look up a <strong>.ca</strong> name. Copies around the world share <a href="https://www.iana.org/domains/root/servers" target="_blank" rel="noopener">one internet address</a>. That’s called <strong>anycast</strong>.</p>
   <p class="dial-hint" id="dial-hint">Loading recorded replies…</p>
   <div id="dial" hidden>
     <div id="example" hidden>
@@ -62,7 +55,7 @@
       <div class="duet-controls">
         <button type="button" id="play-both">▶ Play both tests</button>
         <button type="button" id="next-step">Next step →</button>
-        <label id="compare-region-label">Try another region <select id="compare-region"></select></label>
+        <label id="compare-region-label">Region <select id="compare-region"></select></label>
       </div>
       <div class="duet-steps" role="group" aria-label="Go to a step and pause">
         <button type="button">1. Ready</button><button type="button">2. Ask</button><button type="button">3. Reply</button><button type="button">4. Result</button>
@@ -91,6 +84,11 @@
       <p class="dial-note">We replay two saved RIPE Atlas tests together in slow motion. Your connection stays out of the test. Device regions are estimates. The replies give city codes and the tests measure time. The lines illustrate the exchange. We can’t see the actual routes or verify physical server locations.</p>
       <details class="fine-tune" id="pair-evidence"><summary>See both original replies and test times</summary><div id="pair-records"></div></details>
     </div>
+    <details class="guide">
+      <summary>What is anycast?</summary>
+  <p class="intro" id="intro">Two Canadian networks send the same DNS query to one IP address. Watch which copy of K-root answers each one.</p>
+  <p class="dial-explain"><strong>K-root</strong> helps computers find websites. For example, it can tell them where to look up a <strong>.ca</strong> name. Copies around the world share <a href="https://www.iana.org/domains/root/servers" target="_blank" rel="noopener">one internet address</a>. That’s called <strong>anycast</strong>.</p>
+    </details>
     <button type="button" id="map-toggle" aria-controls="map-panel" aria-expanded="true">Hide the Canada map ↑</button>
     <div id="map-panel">
     <h3 class="map-heading">Same IP address. Did the same city answer every time?</h3>
@@ -161,6 +159,11 @@
     </div>
   </div>
 </section>
+<nav class="guides" aria-label="DNS guides">
+  <a href="#k-root">What is K-root?</a>
+  <a href="./hosting-k-root/">Who pays for K-root?</a>
+  <a href="./resolvers/">Public DNS from Halifax and Vancouver</a>
+</nav>
 <section id="k-root" aria-labelledby="what-k">
   <div>
     <h2 id="what-k">What is K-root?</h2>
@@ -178,9 +181,10 @@
 </section>
 <!-- kroot cities -->
 <div class="status"><p id="status" role="status">Loading saved public data…</p><p id="coverage"></p></div><div class="notice" id="notices"></div><section class="metrics" id="metrics" aria-label="Dataset overview"></section>
-<section id="explorer"><div class="section-head"><div><p class="eyebrow">EXPLORE THE EVIDENCE</p><h2 id="explorer-title">Explore replies from all 13 DNS roots</h2></div><div class="actions"><button id="clear" disabled>Clear filters</button><button id="export" disabled>Download filtered CSV</button></div></div>
+<section id="explorer"><section id="detail" class="detail" hidden aria-label="Selected source record"></section>
+<div class="section-head"><div><p class="eyebrow">EXPLORE THE EVIDENCE</p><h2 id="explorer-title">Explore replies from all 13 DNS roots</h2></div><div class="actions"><button id="clear" disabled>Clear filters</button><button id="export" disabled>Download filtered CSV</button></div></div>
 <div class="controls"><label>Search the saved records<input id="query" type="search" placeholder="Search names, dates or keywords" autocomplete="off"></label><label>Snapshot<select id="snapshot"><option value="current">Latest capture</option></select></label><div id="facets" class="facets"></div><div id="extra-controls" class="facets"></div></div>
-<p>Each row is one measurement. ASN identifies the probe’s network. RTT is the round-trip time in milliseconds. Select a reply for the source record.</p><p id="results" tabindex="-1" aria-live="polite"></p><div id="analysis" class="analysis"></div><div class="table-wrap"><table><caption id="table-caption">Source records</caption><thead id="head"></thead><tbody id="rows"></tbody></table></div><p id="empty" hidden>No records match these filters. Clear the search or change a filter.</p><div class="pager"><button id="previous">Previous page</button><span id="page"></span><button id="next">Next page</button></div><section id="detail" class="detail" hidden aria-label="Selected source record"></section></section>
+<p>Each row is one measurement. ASN identifies the probe’s network. RTT is the round-trip time in milliseconds. Select a reply for the source record.</p><p id="results" tabindex="-1" aria-live="polite"></p><div id="analysis" class="analysis"></div><div class="table-wrap"><table><caption id="table-caption">Source records</caption><thead id="head"></thead><tbody id="rows"></tbody></table></div><p id="empty" hidden>No records match these filters. Clear the search or change a filter.</p><div class="pager"><button id="previous">Previous page</button><span id="page"></span><button id="next">Next page</button></div></section>
 <section class="history" id="diary"><p class="eyebrow">THE RECORD OVER TIME</p><h2>Snapshot diary</h2>
 <p><span id="archive-date">Preparing the record</span> · <a href="./data/history.json">Download archive index</a></p><p>These are changes between our captures. A first capture establishes a baseline; it does not date the underlying events.</p><ol id="history"></ol><a href="./feed.xml">Subscribe to the change feed</a><div id="changes"></div></section>
 <section id="method" class="method"><div><p class="eyebrow">READ THE METHOD</p><h2 id="method-title">What the evidence can tell you.</h2><div id="explanation"></div></div><aside><h3>Sources &amp; collection</h3><ul id="sources"></ul><p id="cadence"></p><p>The replay uses the latest capture only. Probes without an estimated region stay in the explorer. The map uses Natural Earth province boundaries. City labels come from the same reviewed lookup as the comparison. A label cannot verify the physical location of a machine. Filters and exports run in your browser. No search terms are sent to the source websites. CoolCode records aggregate page opens without filter values.</p><a href="./data/current.json">Download current dataset</a></aside></section><section class="related"><h2>Keep investigating</h2><div id="related"></div></section></main>

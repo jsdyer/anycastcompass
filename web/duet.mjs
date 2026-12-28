@@ -45,7 +45,7 @@ export function duet(data,onRegion,preferredRegion) {
       next.textContent=index===3?'Start over':'Next step →';
       const [a,b]=lanes.map(l=>city(l.row));
       const captions=[
-        ['Will they reach the same copy?', 'Press Play to follow both messages, or use Next step to move at your own pace. The AS numbers identify the two networks.'],
+        ['Follow both questions', 'Play the saved tests or take one step at a time. The AS numbers identify the networks.'],
         ['Both questions go out', 'Networks connect to different neighbours and prefer different routes. A question can reach a more distant copy even when there’s one closer on the map.'],
         ['Two copies send their names back', 'The replies include city codes. '+lanes[0].row.sample.code+' means '+a+' and '+lanes[1].row.sample.code+' means '+b+'.'],
         ['A heard from '+a+'. B heard from '+b+'.', 'Neither device chose a city. Different network routes can lead to different copies of K-root at the same address. Each time shows how long the device waited for its reply, in milliseconds.']
@@ -98,7 +98,8 @@ export function duet(data,onRegion,preferredRegion) {
     pause();
     stage=-1;
     $('compare-region').value=region;
-    $('example-story').textContent='Two devices in '+region+' use different networks. Both ask 193.0.14.129 the same question, “Which server are you?”';
+    const [a,b]=pairs.get(region).map(city);
+    $('example-story').textContent='Two networks in '+region+' asked the same address. Their replies identified '+a+' and '+b+'.';
     $('example-pair').replaceChildren();
     $('pair-evidence').open=false;
     $('pair-records').replaceChildren();

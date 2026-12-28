@@ -1,4 +1,4 @@
-import {duet,recordLink} from './duet.mjs';
+import {duet,recordLink} from './duet.mjs?v=28';
 import {regional} from './regional.mjs';
 import {choices,next} from './replay-model.mjs';
 const params=new URLSearchParams(location.search);

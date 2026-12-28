@@ -33,6 +33,12 @@ with socketserver.TCPServer(('127.0.0.1',0),Handler) as server:
  with sync_playwright() as p:
   browser=p.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH") or None);page=browser.new_page(viewport={'width':1280,'height':900});errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
   page.goto(f'http://127.0.0.1:{server.server_address[1]}/');page.locator('#rows tr').first.wait_for(timeout=60000)
+  page.set_viewport_size({'width':390,'height':844})
+  page.locator('#probe option').first.wait_for(state='attached')
+  if page.is_visible('#compare-region'):
+   assert page.locator('#compare-region').bounding_box()['y'] < 530
+   assert page.locator('#play-both').bounding_box()['y'] < 620
+  page.set_viewport_size({'width':1280,'height':900})
   assert page.locator('#archive-count').inner_text().endswith(('capture','captures'))
   for target in ('play','explorer','diary'):
    page.locator(f'.bearings a[href="#{target}"]').click()
@@ -82,7 +88,10 @@ with socketserver.TCPServer(('127.0.0.1',0),Handler) as server:
   assert not any('current.json' in u for u in loads)
   assert not replay.locator('#explorer').is_visible()
   assert replay.evaluate('document.documentElement.scrollWidth <= innerWidth')
+  replay.locator('#play .guide summary').click()
+  assert replay.locator('.dial-explain').is_visible()
   assert 'anycast' in replay.locator('.dial-explain').inner_text()
+  replay.locator('#play .guide summary').click()
   assert 'actual path is unknown' in replay.locator('.dial-key').last.inner_text()
   if replay.locator('#example').is_visible():
    assert not replay.locator('#map-panel').is_visible()
@@ -144,6 +153,10 @@ with socketserver.TCPServer(('127.0.0.1',0),Handler) as server:
   replay.locator('#see-record').click()
   replay.locator('#detail').wait_for()
   assert replay.locator('#rows tr').count()==1
+  assert replay.locator('#detail h3').bounding_box()['y'] < 240
+  assert replay.locator('#detail .result-time').is_visible()
+  replay.click('#detail summary')
+  assert replay.is_visible('#detail dl')
   assert not errors,errors
   replay.goto(f'http://127.0.0.1:{server.server_address[1]}/?example=manitoba#map-panel')
   replay.locator('.history-choice').first.wait_for()

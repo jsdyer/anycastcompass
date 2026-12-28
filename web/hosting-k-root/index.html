@@ -7,18 +7,19 @@
 <meta property="og:title" content="Who pays to host a K-root DNS server?">
 <meta property="og:description" content="Try a local DNS root node. Follow the same IP address, switch the route and see when a cached answer skips the root entirely.">
 <meta property="og:url" content="https://coolcode.ca/anycastcompass/hosting-k-root/"><meta property="og:type" content="article">
-<link rel="icon" href="../compass.svg"><link rel="stylesheet" href="screen.css">
+<link rel="icon" href="../compass.svg"><link rel="stylesheet" href="screen.css?v=28">
 <script type="module" src="host.mjs"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 </head><body data-tool="anycastcompass"><main>
 <nav><a href="../">← Anycast Compass</a><a href="#budget">Operator budget</a><a href="#requirements">Host requirements</a></nav>
 <header><img src="../compass.svg" width="68" height="68" alt=""><div><small>Inside the Domain Name System</small><h1>Who pays to host a K-root DNS server?</h1></div></header>
-<p class="lead">Your internet provider can supply a computer that answers questions about the root of the internet’s naming system. The provider pays to house and connect it. RIPE NCC manages it for free. The surprising part? Even the host’s own staff don’t get a login to that server.</p>
-<section><h2>What changes if your provider hosts a copy?</h2>
-<p>Imagine your provider’s resolver needs directions to the servers for <b>.ca</b>. In this example it chooses K-root whenever it needs to ask a root server. Try adding a local copy, then try the same lookup with the directions already saved.</p>
+<p class="lead">The host pays for space and connectivity. RIPE NCC manages the server for free. Even the host’s staff don’t get a login.</p>
+<section><h2>Try a route to K-root</h2>
+<p>Your provider needs directions to <b>.ca</b>. Choose a scenario.</p>
 <div id="demo" hidden>
 <div class="buttons" role="group" aria-label="Try a network scenario">
 <button data-mode="remote">No local copy</button><button data-mode="local">Host a copy</button><button data-mode="other">Prefer a distant route</button><button data-mode="cached">Use saved directions</button>
 </div>
+<p id="answer" role="status"></p>
 <div class="diagram" id="route" aria-hidden="true">
 <div class="resolver">Your provider’s resolver<small id="cache"></small></div>
 <div id="address"></div>
@@ -29,7 +30,7 @@
 <div class="nodes"><div class="local"><small>Inside your provider</small><b id="local"></b><span id="near"></span></div>
 <div class="remote"><small>On another network</small><b>K-root copy</b><span id="far"></span></div></div>
 </div>
-<p id="answer" role="status"></p>
+
 </div>
 <p>Every copy shares the IPv4 address <b>193.0.14.129</b>. Internet routing can favour a distant copy even with a local one present. If the resolver has a valid cached referral, it can skip the root step. This helps explain why hosting a node often has little effect on browsing speed.</p>
 <p class="note">This illustration sends no DNS test. Real resolvers can choose another root service. A root referral is only one step towards finding a website’s address.</p>

@@ -60,3 +60,48 @@
   .jump a:first-child {text-align:center}
   .reading a:nth-child(3) {grid-row:2}
 }
+
+
+/* Start at the recorded comparison. Keep the map and explorer in the same document. */
+body>header{min-height:3.2rem}
+.bearings{--dial:4.8rem;--space:.9rem;padding-bottom:.65rem;column-gap:1rem}
+.bearings .instrument{grid-row:1 / 4}
+.bearings h1{font-size:clamp(1.6rem,3vw,2.4rem);margin:.15rem 0}
+.bearings .jump{grid-row:3;margin:0;gap:.3rem 1.3rem;font-size:.9rem}
+.bearings .jump a:first-child{padding:.35rem .75rem;grid-column:auto}
+.bearings .jump a:last-child{color:#8aefdc}
+#play #compare-region-label{order:-1;margin:0 auto 0 0}
+#play .guide{margin:.55rem var(--pad) 1rem}
+#play .guide summary,.detail summary{cursor:pointer;font-weight:670;padding:.6rem 0}
+#play .guide summary{color:var(--mint)}
+#play .guide p{margin:.35rem 0}
+.guides{display:flex;gap:.65rem 1.4rem;flex-wrap:wrap;margin:1rem 0}
+.guides a{font-weight:640}
+#detail{margin:0 0 1.2rem;scroll-margin-top:1rem;overflow-wrap:anywhere}
+#detail h3{font-size:clamp(1.25rem,3.8vw,1.8rem);line-height:1.22;margin:.45rem 0}
+#detail p{margin:.4rem 0}
+#detail .result-time{font-weight:730;color:var(--accent)}
+#detail details{margin:.7rem 0}
+@media(max-width:49rem){
+  .bearings{--dial:2.65rem;--space:.65rem;column-gap:.65rem}
+  .bearings .instrument{grid-row:1}
+  .bearings .jump{grid-row:2;display:flex;justify-content:space-between;gap:.2rem .65rem;font-size:.82rem}
+  .bearings .jump a{min-height:38px;display:inline-flex;align-items:center}
+  .bearings .jump a:first-child{padding:.25rem .5rem}
+  #play .console-head{padding-top:.85rem}
+  #play #compare-region-label{width:100%;justify-content:start}
+  #play #compare-region{flex:1;max-width:none}
+}
+@media(max-width:420px){
+  .bearings .jump{display:grid;grid-template-columns:auto auto auto;gap:.15rem .6rem}
+  .bearings .jump a:last-child{position:absolute;top:.72rem;right:.7rem}
+  .bearings{position:relative}
+  .bearings h1{font-size:clamp(1.15rem,5.15vw,1.35rem)}
+  #archive-count{font-size:.73rem}
+}
+@media(max-width:354px){
+  .bearings .jump{font-size:.76rem}
+  .bearings .jump a:last-child{position:static}
+  .bearings .jump{grid-template-columns:1fr 1fr}
+  .bearings .jump a{justify-content:center}
+}
